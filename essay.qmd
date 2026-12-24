@@ -1,0 +1,53 @@
+---
+title: "An Empirical Evaluation of Retrieval Strategies and Source Document Verification in Retrieval-Augmented Generation"
+format: 
+    html:
+      toc: true
+      number-sections: true
+    typst:
+      papersize: a4
+      fontsize: 11pt
+      toc: true
+      number-sections: true
+    pdf:
+      papersize: a4
+      fontsize: 11pt
+      toc: true
+      number-sections: true
+jupyter: quarto-python
+execute:
+    cache: true
+    enabled: false
+author:
+    - name: Frank Ruan
+      id: frankruan
+      orcid: 0009-0005-0023-4469
+      email: admin@frank-ruan.com
+      affiliation:
+        - name: Nanjing University of Posts and Telecommunications
+          city: Nanjing
+          state: JS
+          url: https://njupt.edu.cn
+funding: "The author received no specific funding for this work."
+copyright:
+    holder: Frank Ruan
+    year: 2026
+bibliography: references.bib
+csl: apa.csl
+---
+
+# Abstract
+
+# Introduction
+
+Large Language Models (LLMs) [@vaswani_attention_2023] has infiltrated our lives. However, LLM hallucination [@alansari_large_2026] has been the obstacle to responsible use in fields e.g. academic research, mechanical engineering, computer science and data analytics. 
+
+In the corporations, mitigating the hallucination of LLMs is in top priority. Giving LLMs access to internal documents is a great way of achieving that goal. Retrieval-Augmented Generation [@lewis_retrieval-augmented_2021] was born for that. 
+
+Dense vector retrieval is a commonly used approach in RAG systems. "Vector" refers to the dense vector representations (embeddings) used to index and search external knowledge. [@lewis_retrieval-augmented_2021]
+
+Natually, converting actual texts into embeddings is a lossy process. There is no guarantee that information that is actually crucial will not be lost. Thus, the results may not fully represent the original evidence.
+
+In the field of business, accuracy matters. SQL [@chamberlin_sequel_1976] is a great tool of finding exact matches. However, in the real world, "exact matches" are not always possible. Language expressions can differ, and word usage can also be different. We would need to find the middle-ground between the exact searches and ambiguous searches.
+
+This paper aims to compare different methods of search strategies, and whether tracing back to the original document autonomously by LLMs will improve the accuracy of the results.
