@@ -40,14 +40,15 @@ csl: apa.csl
 
 # Introduction
 
-Large Language Models (LLMs) [@vaswani_attention_2023] has infiltrated our lives. However, LLM hallucination [@alansari_large_2026] has been the obstacle to responsible use in fields e.g. academic research, mechanical engineering, computer science and data analytics. 
+# Introduction
 
-In the corporations, mitigating the hallucination of LLMs is in top priority. Giving LLMs access to internal documents is a great way of achieving that goal. Retrieval-Augmented Generation [@lewis_retrieval-augmented_2021] was born for that. 
+Large language models (LLMs) have demonstrated substantial potential in knowledge-intensive tasks. However, hallucinations remain a significant obstacle to their reliable adoption in domains where factual accuracy and traceability are essential [@alansari_large_2026].
 
-Dense vector retrieval is a commonly used approach in RAG systems. "Vector" refers to the dense vector representations (embeddings) used to index and search external knowledge. [@lewis_retrieval-augmented_2021]
+Retrieval-augmented generation (RAG) addresses this limitation by incorporating external knowledge into the generation process [@lewis_retrieval-augmented_2021]. In enterprise environments, this approach enables LLMs to access domain-specific knowledge contained in internal documents.
 
-Natually, converting actual texts into embeddings is a lossy process. There is no guarantee that information that is actually crucial will not be lost. Thus, the results may not fully represent the original evidence.
+Dense vector retrieval, as employed in the original RAG architecture, represents textual information as embeddings to facilitate semantic search [@lewis_retrieval-augmented_2021]. However, these representations do not guarantee the preservation of every detail relevant to a particular query. Consequently, retrieval systems may overlook critical evidence, potentially compromising the accuracy and completeness of generated responses.
 
-In the field of business, accuracy matters. SQL [@chamberlin_sequel_1976] is a great tool of finding exact matches. However, in the real world, "exact matches" are not always possible. Language expressions can differ, and word usage can also be different. We would need to find the middle-ground between the exact searches and ambiguous searches.
+While structured and lexical retrieval can provide precise matches, their effectiveness may be limited when semantically equivalent information is expressed using different terminology. This presents a trade-off between retrieval precision and semantic flexibility, particularly when dealing with heterogeneous enterprise documents.
 
-This paper aims to compare different methods of search strategies, and whether tracing back to the original document autonomously by LLMs will improve the accuracy of the results.
+This study aims to systematically compare different retrieval strategies for document-based question answering. It further investigates whether enabling LLMs to autonomously retrieve and verify evidence against original source documents can improve answer accuracy, citation reliability, and factual grounding.
+
