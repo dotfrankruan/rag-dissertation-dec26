@@ -54,6 +54,27 @@ This study aims to systematically compare different retrieval strategies for doc
 
 ## Dataset
 
-This study uses FinanceBench [@islam_financebench_2023] for experimental evaluation. The original benchmark comprises 361 public filings from 40 U.S.-listed companies, published between 2015 and 2023, including 10-Ks, 10-Qs, 8-Ks, and earnings reports. These documents contain both narrative text and financial tables across diverse layouts, making them suitable for evaluating document processing strategies in real-world scenarios.
+This study uses HotpotQA [@yang_hotpotqa_2018] for experimental evaluation. HotpotQA is a Wikipedia-based multi-hop question-answering benchmark containing approximately 113,000 question-answer pairs with sentence-level supporting evidence. Its textual corpus and evidence annotations make it suitable for evaluating retrieval effectiveness, answer accuracy, and evidence verification.
 
-The publicly available evaluation dataset consists of 150 annotated question-answer pairs, accompanied by supporting evidence and corresponding page references. The reference answers provide a consistent benchmark for assessing the performance of RAG pipelines, while the evidence annotations enable the evaluation of retrieval quality separately from answer generation.
+We use the validation split of the distractor configuration, which contains 7,405 questions, each accompanied by ten candidate paragraphs. Rather than restricting retrieval to the candidates associated with each individual question, we construct a shared corpus by aggregating and deduplicating these paragraphs. Reference answers and supporting fact annotations are retained separately for evaluation and are not indexed as part of the retrieval corpus.
+
+This experimental setting allows different retrieval strategies to be evaluated against a consistent corpus while preserving the source information required for evidence verification.
+
+## Data Preparation
+
+The original dataset contains multiple candidate passages associated with each question. To construct a shared retrieval corpus, all candidate passages are extracted and deduplicated. Each passage is assigned a deterministic document identifier by computing the SHA-256 hash of its title and ordered sentence list.
+
+The original sentence structure is preserved to support sentence-level evidence verification, while the sentences are concatenated into plain text for subsequent lexical and dense vector retrieval. The document corpus and evaluation records are stored separately in Apache Parquet format with Zstandard compression.
+
+Supporting fact annotations are mapped to the corresponding document identifiers and zero-based sentence indices. During validation, one question was found to contain an out-of-range supporting sentence index. This record is retained but excluded from subsequent evaluation without modifying the original annotations.
+
+The resulting corpus contains 66,635 unique passages, with 7,404 out of 7,405 questions eligible for evaluation.
+
+| Metric | Count |
+|---|---:|
+| Original evaluation questions | 7,405 |
+| Unique passages | 66,635 |
+| Excluded evaluation questions | 1 |
+| Eligible evaluation questions | 7,404 |
+
+The data preparation procedure is implemented in `scripts/prepare_dataset.py`.

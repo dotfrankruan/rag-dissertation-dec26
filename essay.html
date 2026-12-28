@@ -79,6 +79,7 @@ div.csl-indent {
   <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology"><span class="header-section-number">3</span> Methodology</a>
   <ul class="collapse">
   <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">3.1</span> Dataset</a></li>
+  <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation"><span class="header-section-number">3.2</span> Data Preparation</a></li>
   </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -134,7 +135,43 @@ div.csl-indent {
 <h1 data-number="3"><span class="header-section-number">3</span> Methodology</h1>
 <section id="dataset" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="dataset"><span class="header-section-number">3.1</span> Dataset</h2>
-<p>We will be using FinanceBench <span class="citation" data-cites="islam_financebench_2023">(<a href="#ref-islam_financebench_2023" role="doc-biblioref">Islam et al., 2023</a>)</span></p>
+<p>This study uses HotpotQA <span class="citation" data-cites="yang_hotpotqa_2018">(<a href="#ref-yang_hotpotqa_2018" role="doc-biblioref">Yang et al., 2018</a>)</span> for experimental evaluation. HotpotQA is a Wikipedia-based multi-hop question-answering benchmark containing approximately 113,000 question-answer pairs with sentence-level supporting evidence. Its textual corpus and evidence annotations make it suitable for evaluating retrieval effectiveness, answer accuracy, and evidence verification.</p>
+<p>We use the validation split of the distractor configuration, which contains 7,405 questions, each accompanied by ten candidate paragraphs. Rather than restricting retrieval to the candidates associated with each individual question, we construct a shared corpus by aggregating and deduplicating these paragraphs. Reference answers and supporting fact annotations are retained separately for evaluation and are not indexed as part of the retrieval corpus.</p>
+<p>This experimental setting allows different retrieval strategies to be evaluated against a consistent corpus while preserving the source information required for evidence verification.</p>
+</section>
+<section id="data-preparation" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="data-preparation"><span class="header-section-number">3.2</span> Data Preparation</h2>
+<p>The original dataset contains multiple candidate passages associated with each question. To construct a shared retrieval corpus, all candidate passages are extracted and deduplicated. Each passage is assigned a deterministic document identifier by computing the SHA-256 hash of its title and ordered sentence list.</p>
+<p>The original sentence structure is preserved to support sentence-level evidence verification, while the sentences are concatenated into plain text for subsequent lexical and dense vector retrieval. The document corpus and evaluation records are stored separately in Apache Parquet format with Zstandard compression.</p>
+<p>Supporting fact annotations are mapped to the corresponding document identifiers and zero-based sentence indices. During validation, one question was found to contain an out-of-range supporting sentence index. This record is retained but excluded from subsequent evaluation without modifying the original annotations.</p>
+<p>The resulting corpus contains 66,635 unique passages, with 7,404 out of 7,405 questions eligible for evaluation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original evaluation questions</td>
+<td style="text-align: right;">7,405</td>
+</tr>
+<tr class="even">
+<td>Unique passages</td>
+<td style="text-align: right;">66,635</td>
+</tr>
+<tr class="odd">
+<td>Excluded evaluation questions</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td>Eligible evaluation questions</td>
+<td style="text-align: right;">7,404</td>
+</tr>
+</tbody>
+</table>
+<p>The data preparation procedure is implemented in <code>scripts/prepare_dataset.py</code>.</p>
 
 </section>
 </section>
@@ -143,11 +180,11 @@ div.csl-indent {
 <div id="ref-alansari_large_2026" class="csl-entry" role="listitem">
 Alansari, A., &amp; Luqman, H. (2026). <em>Large <span>Language</span> <span>Models</span> <span>Hallucination</span>: <span>A</span> <span>Comprehensive</span> <span>Survey</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2510.06265">https://doi.org/10.48550/arXiv.2510.06265</a>
 </div>
-<div id="ref-islam_financebench_2023" class="csl-entry" role="listitem">
-Islam, P., Kannappan, A., Kiela, D., Qian, R., Scherrer, N., &amp; Vidgen, B. (2023). <em><span>FinanceBench</span>: <span>A</span> <span>New</span> <span>Benchmark</span> for <span>Financial</span> <span>Question</span> <span>Answering</span></em>. arXiv. <a href="https://doi.org/10.48550/ARXIV.2311.11944">https://doi.org/10.48550/ARXIV.2311.11944</a>
-</div>
 <div id="ref-lewis_retrieval-augmented_2021" class="csl-entry" role="listitem">
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2021). <em>Retrieval-<span>Augmented</span> <span>Generation</span> for <span>Knowledge</span>-<span>Intensive</span> <span>NLP</span> <span>Tasks</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2005.11401">https://doi.org/10.48550/arXiv.2005.11401</a>
+</div>
+<div id="ref-yang_hotpotqa_2018" class="csl-entry" role="listitem">
+Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., &amp; Manning, C. D. (2018). <em><span>HotpotQA</span>: <span>A</span> <span>Dataset</span> for <span>Diverse</span>, <span>Explainable</span> <span>Multi</span>-hop <span>Question</span> <span>Answering</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.1809.09600">https://doi.org/10.48550/arXiv.1809.09600</a>
 </div>
 </div></section></div></main>
 <!-- /main column -->

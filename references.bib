@@ -62,19 +62,19 @@
 }
 
 
-@misc{islam_financebench_2023,
-	title = {{FinanceBench}: {A} {New} {Benchmark} for {Financial} {Question} {Answering}},
-	copyright = {Creative Commons Attribution Non Commercial No Derivatives 4.0 International},
-	shorttitle = {{FinanceBench}},
-	url = {https://arxiv.org/abs/2311.11944},
-	doi = {10.48550/ARXIV.2311.11944},
-	abstract = {FinanceBench is a first-of-its-kind test suite for evaluating the performance of LLMs on open book financial question answering (QA). It comprises 10,231 questions about publicly traded companies, with corresponding answers and evidence strings. The questions in FinanceBench are ecologically valid and cover a diverse set of scenarios. They are intended to be clear-cut and straightforward to answer to serve as a minimum performance standard. We test 16 state of the art model configurations (including GPT-4-Turbo, Llama2 and Claude2, with vector stores and long context prompts) on a sample of 150 cases from FinanceBench, and manually review their answers (n=2,400). The cases are available open-source. We show that existing LLMs have clear limitations for financial QA. Notably, GPT-4-Turbo used with a retrieval system incorrectly answered or refused to answer 81\% of questions. While augmentation techniques such as using longer context window to feed in relevant evidence improve performance, they are unrealistic for enterprise settings due to increased latency and cannot support larger financial documents. We find that all models examined exhibit weaknesses, such as hallucinations, that limit their suitability for use by enterprises.},
+@misc{yang_hotpotqa_2018,
+	title = {{HotpotQA}: {A} {Dataset} for {Diverse}, {Explainable} {Multi}-hop {Question} {Answering}},
+	shorttitle = {{HotpotQA}},
+	url = {http://arxiv.org/abs/1809.09600},
+	doi = {10.48550/arXiv.1809.09600},
+	abstract = {Existing question answering (QA) datasets fail to train QA systems to perform complex reasoning and provide explanations for answers. We introduce HotpotQA, a new dataset with 113k Wikipedia-based question-answer pairs with four key features: (1) the questions require finding and reasoning over multiple supporting documents to answer; (2) the questions are diverse and not constrained to any pre-existing knowledge bases or knowledge schemas; (3) we provide sentence-level supporting facts required for reasoning, allowing QA systems to reason with strong supervision and explain the predictions; (4) we offer a new type of factoid comparison questions to test QA systems' ability to extract relevant facts and perform necessary comparison. We show that HotpotQA is challenging for the latest QA systems, and the supporting facts enable models to improve performance and make explainable predictions.},
 	urldate = {2026-12-28},
 	publisher = {arXiv},
-	author = {Islam, Pranab and Kannappan, Anand and Kiela, Douwe and Qian, Rebecca and Scherrer, Nino and Vidgen, Bertie},
-	year = {2023},
-	note = {Version Number: 1},
-	keywords = {Artificial Intelligence (cs.AI), Computation and Language (cs.CL), Computational Engineering, Finance, and Science (cs.CE), FOS: Computer and information sciences, Machine Learning (stat.ML)},
-	annote = {Other
-Dataset is available at: https://huggingface.co/datasets/PatronusAI/financebench},
+	author = {Yang, Zhilin and Qi, Peng and Zhang, Saizheng and Bengio, Yoshua and Cohen, William W. and Salakhutdinov, Ruslan and Manning, Christopher D.},
+	month = sep,
+	year = {2018},
+	note = {arXiv:1809.09600 [cs.CL]},
+	keywords = {Computer Science - Computation and Language},
+	annote = {Comment: EMNLP 2018 long paper. The first three authors contribute equally. Data, code, and blog posts available at https://hotpotqa.github.io/},
+	file = {Preprint PDF:/Users/frankruan/Zotero/storage/9J5IR3DX/Yang et al. - 2018 - HotpotQA A Dataset for Diverse, Explainable Multi-hop Question Answering.pdf:application/pdf},
 }

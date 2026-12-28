@@ -1,2 +1,6 @@
 /.jupyter_cache
 /essay_files
+/data
+.DS_Store
+.Spotlight-V100
+.fseventsd
