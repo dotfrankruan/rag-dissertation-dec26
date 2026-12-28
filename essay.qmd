@@ -40,8 +40,6 @@ csl: apa.csl
 
 # Introduction
 
-# Introduction
-
 Large language models (LLMs) have demonstrated substantial potential in knowledge-intensive tasks. However, hallucinations remain a significant obstacle to their reliable adoption in domains where factual accuracy and traceability are essential [@alansari_large_2026].
 
 Retrieval-augmented generation (RAG) addresses this limitation by incorporating external knowledge into the generation process [@lewis_retrieval-augmented_2021]. In enterprise environments, this approach enables LLMs to access domain-specific knowledge contained in internal documents.
@@ -52,3 +50,10 @@ While structured and lexical retrieval can provide precise matches, their effect
 
 This study aims to systematically compare different retrieval strategies for document-based question answering. It further investigates whether enabling LLMs to autonomously retrieve and verify evidence against original source documents can improve answer accuracy, citation reliability, and factual grounding.
 
+# Methodology
+
+## Dataset
+
+This study uses FinanceBench [@islam_financebench_2023] for experimental evaluation. The original benchmark comprises 361 public filings from 40 U.S.-listed companies, published between 2015 and 2023, including 10-Ks, 10-Qs, 8-Ks, and earnings reports. These documents contain both narrative text and financial tables across diverse layouts, making them suitable for evaluating document processing strategies in real-world scenarios.
+
+The publicly available evaluation dataset consists of 150 annotated question-answer pairs, accompanied by supporting evidence and corresponding page references. The reference answers provide a consistent benchmark for assessing the performance of RAG pipelines, while the evidence annotations enable the evaluation of retrieval quality separately from answer generation.

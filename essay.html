@@ -76,6 +76,10 @@ div.csl-indent {
   <ul>
   <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract"><span class="header-section-number">1</span> Abstract</a></li>
   <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction"><span class="header-section-number">2</span> Introduction</a></li>
+  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology"><span class="header-section-number">3</span> Methodology</a>
+  <ul class="collapse">
+  <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">3.1</span> Dataset</a></li>
+  </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </div>
@@ -120,26 +124,30 @@ div.csl-indent {
 </section>
 <section id="introduction" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Introduction</h1>
-<p>Large Language Models (LLMs) <span class="citation" data-cites="vaswani_attention_2023">(<a href="#ref-vaswani_attention_2023" role="doc-biblioref">Vaswani et al., 2023</a>)</span> has infiltrated our lives. However, LLM hallucination <span class="citation" data-cites="alansari_large_2026">(<a href="#ref-alansari_large_2026" role="doc-biblioref">Alansari &amp; Luqman, 2026</a>)</span> has been the obstacle to responsible use in fields e.g.&nbsp;academic research, mechanical engineering, computer science and data analytics.</p>
-<p>In the corporations, mitigating the hallucination of LLMs is in top priority. Giving LLMs access to internal documents is a great way of achieving that goal. Retrieval-Augmented Generation <span class="citation" data-cites="lewis_retrieval-augmented_2021">(<a href="#ref-lewis_retrieval-augmented_2021" role="doc-biblioref">Lewis et al., 2021</a>)</span> was born for that.</p>
-<p>However, in order to utilize RAG, converting the documents into <em>vectors</em> <span class="citation" data-cites="lewis_retrieval-augmented_2021">(<a href="#ref-lewis_retrieval-augmented_2021" role="doc-biblioref">Lewis et al., 2021</a>)</span> is a necessity. “Vector” refers to the dense vector representations (embeddings) used to index and search external knowledge. <span class="citation" data-cites="lewis_retrieval-augmented_2021">(<a href="#ref-lewis_retrieval-augmented_2021" role="doc-biblioref">Lewis et al., 2021</a>)</span></p>
-<p>Natually, converting actual texts into embeddings is a lossy process. There is no guarantee that information that is actually crucial will not be lost. Thus, the results may not fully represent the original evidence.</p>
-<p>In the field of business, accuracy matters. SQL <span class="citation" data-cites="chamberlin_sequel_1976">(<a href="#ref-chamberlin_sequel_1976" role="doc-biblioref">Chamberlin &amp; Boyce, 1976</a>)</span> is a great tool of finding exact matches. However, in the real world, indexing</p>
+<p>Large language models (LLMs) have demonstrated substantial potential in knowledge-intensive tasks. However, hallucinations remain a significant obstacle to their reliable adoption in domains where factual accuracy and traceability are essential <span class="citation" data-cites="alansari_large_2026">(<a href="#ref-alansari_large_2026" role="doc-biblioref">Alansari &amp; Luqman, 2026</a>)</span>.</p>
+<p>Retrieval-augmented generation (RAG) addresses this limitation by incorporating external knowledge into the generation process <span class="citation" data-cites="lewis_retrieval-augmented_2021">(<a href="#ref-lewis_retrieval-augmented_2021" role="doc-biblioref">Lewis et al., 2021</a>)</span>. In enterprise environments, this approach enables LLMs to access domain-specific knowledge contained in internal documents.</p>
+<p>Dense vector retrieval, as employed in the original RAG architecture, represents textual information as embeddings to facilitate semantic search <span class="citation" data-cites="lewis_retrieval-augmented_2021">(<a href="#ref-lewis_retrieval-augmented_2021" role="doc-biblioref">Lewis et al., 2021</a>)</span>. However, these representations do not guarantee the preservation of every detail relevant to a particular query. Consequently, retrieval systems may overlook critical evidence, potentially compromising the accuracy and completeness of generated responses.</p>
+<p>While structured and lexical retrieval can provide precise matches, their effectiveness may be limited when semantically equivalent information is expressed using different terminology. This presents a trade-off between retrieval precision and semantic flexibility, particularly when dealing with heterogeneous enterprise documents.</p>
+<p>This study aims to systematically compare different retrieval strategies for document-based question answering. It further investigates whether enabling LLMs to autonomously retrieve and verify evidence against original source documents can improve answer accuracy, citation reliability, and factual grounding.</p>
+</section>
+<section id="methodology" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Methodology</h1>
+<section id="dataset" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="dataset"><span class="header-section-number">3.1</span> Dataset</h2>
+<p>We will be using FinanceBench <span class="citation" data-cites="islam_financebench_2023">(<a href="#ref-islam_financebench_2023" role="doc-biblioref">Islam et al., 2023</a>)</span></p>
 
+</section>
 </section>
 
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-alansari_large_2026" class="csl-entry" role="listitem">
 Alansari, A., &amp; Luqman, H. (2026). <em>Large <span>Language</span> <span>Models</span> <span>Hallucination</span>: <span>A</span> <span>Comprehensive</span> <span>Survey</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2510.06265">https://doi.org/10.48550/arXiv.2510.06265</a>
 </div>
-<div id="ref-chamberlin_sequel_1976" class="csl-entry" role="listitem">
-Chamberlin, D. D., &amp; Boyce, R. F. (1976). <span>SEQUEL</span>: <span>A</span> structured <span>English</span> query language. <em>Proceedings of the 1976 <span>ACM</span> <span>SIGFIDET</span> (Now <span>SIGMOD</span>) Workshop on <span>Data</span> Description, Access and Control - <span>FIDET</span> ’76</em>, 249–264. <a href="https://doi.org/10.1145/800296.811515">https://doi.org/10.1145/800296.811515</a>
+<div id="ref-islam_financebench_2023" class="csl-entry" role="listitem">
+Islam, P., Kannappan, A., Kiela, D., Qian, R., Scherrer, N., &amp; Vidgen, B. (2023). <em><span>FinanceBench</span>: <span>A</span> <span>New</span> <span>Benchmark</span> for <span>Financial</span> <span>Question</span> <span>Answering</span></em>. arXiv. <a href="https://doi.org/10.48550/ARXIV.2311.11944">https://doi.org/10.48550/ARXIV.2311.11944</a>
 </div>
 <div id="ref-lewis_retrieval-augmented_2021" class="csl-entry" role="listitem">
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2021). <em>Retrieval-<span>Augmented</span> <span>Generation</span> for <span>Knowledge</span>-<span>Intensive</span> <span>NLP</span> <span>Tasks</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2005.11401">https://doi.org/10.48550/arXiv.2005.11401</a>
-</div>
-<div id="ref-vaswani_attention_2023" class="csl-entry" role="listitem">
-Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2023). <em>Attention <span>Is</span> <span>All</span> <span>You</span> <span>Need</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.1706.03762">https://doi.org/10.48550/arXiv.1706.03762</a>
 </div>
 </div></section></div></main>
 <!-- /main column -->

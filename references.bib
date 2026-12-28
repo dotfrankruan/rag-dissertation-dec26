@@ -60,3 +60,21 @@
 	year = {1976},
 	pages = {249--264},
 }
+
+
+@misc{islam_financebench_2023,
+	title = {{FinanceBench}: {A} {New} {Benchmark} for {Financial} {Question} {Answering}},
+	copyright = {Creative Commons Attribution Non Commercial No Derivatives 4.0 International},
+	shorttitle = {{FinanceBench}},
+	url = {https://arxiv.org/abs/2311.11944},
+	doi = {10.48550/ARXIV.2311.11944},
+	abstract = {FinanceBench is a first-of-its-kind test suite for evaluating the performance of LLMs on open book financial question answering (QA). It comprises 10,231 questions about publicly traded companies, with corresponding answers and evidence strings. The questions in FinanceBench are ecologically valid and cover a diverse set of scenarios. They are intended to be clear-cut and straightforward to answer to serve as a minimum performance standard. We test 16 state of the art model configurations (including GPT-4-Turbo, Llama2 and Claude2, with vector stores and long context prompts) on a sample of 150 cases from FinanceBench, and manually review their answers (n=2,400). The cases are available open-source. We show that existing LLMs have clear limitations for financial QA. Notably, GPT-4-Turbo used with a retrieval system incorrectly answered or refused to answer 81\% of questions. While augmentation techniques such as using longer context window to feed in relevant evidence improve performance, they are unrealistic for enterprise settings due to increased latency and cannot support larger financial documents. We find that all models examined exhibit weaknesses, such as hallucinations, that limit their suitability for use by enterprises.},
+	urldate = {2026-12-28},
+	publisher = {arXiv},
+	author = {Islam, Pranab and Kannappan, Anand and Kiela, Douwe and Qian, Rebecca and Scherrer, Nino and Vidgen, Bertie},
+	year = {2023},
+	note = {Version Number: 1},
+	keywords = {Artificial Intelligence (cs.AI), Computation and Language (cs.CL), Computational Engineering, Finance, and Science (cs.CE), FOS: Computer and information sciences, Machine Learning (stat.ML)},
+	annote = {Other
+Dataset is available at: https://huggingface.co/datasets/PatronusAI/financebench},
+}
