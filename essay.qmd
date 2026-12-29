@@ -690,3 +690,19 @@ EM and Answer F1 are based on textual matching and cannot fully capture the sema
 The bootstrap analysis does not account for variability introduced by repeated LLM generation, and no adjustment for multiple comparisons is applied. Furthermore, measured API latency may be influenced by network conditions and the performance of the remote service.
 
 # Conclusion
+
+This study systematically compared five document-based question-answering pipelines using a shared retrieval corpus derived from the publicly available HotpotQA dataset. All experimental groups were evaluated using the same generative model and the same set of 100 questions across three aspects: answer accuracy, evidence retrieval and citation quality, and operational overhead.
+
+| Agentic vs. Hybrid | Observed Difference |
+| --- | ---: |
+| Answer F1 | +8.1 pp |
+| Exposed Document Recall | +3.5 pp |
+| Mean Latency | +0.164 s |
+
+The pointwise 95% bootstrap confidence intervals for Answer F1 and Exposed Document Recall excluded zero.
+
+These findings suggest that, under the evaluated experimental conditions, enabling LLMs to perform additional autonomous retrieval can improve answer performance and the coverage of supporting documents.
+
+## Future Work
+
+Agentic retrieval is a promising approach to document-based question answering. However, further validation is required using different models, larger evaluation samples, and real-world enterprise documents. Future work should focus on optimizing retrieval budgets and disentangling the contributions of autonomous decision-making from those of additional retrieval opportunities.
