@@ -1,0 +1,56 @@
+group,strategy,metric,label,n,unit,estimate,ci_low,ci_high,valid_bootstrap_replicates,denominator
+G0,Closed-book,em,Exact match,100,%,22.0000000000,14.0000000000,30.0000000000,10000,100
+G0,Closed-book,answer_f1,Answer F1,100,%,33.7023809524,25.6880357143,42.1190476190,10000,100
+G0,Closed-book,doc_recall_10,Document recall@10,100,%,,,,0,
+G0,Closed-book,exposed_doc_recall,Exposed document recall,100,%,,,,0,
+G0,Closed-book,support_precision,Supporting fact precision,100,%,,,,0,
+G0,Closed-book,support_recall,Supporting fact recall,100,%,,,,0,
+G0,Closed-book,support_f1,Supporting fact F1,100,%,,,,0,
+G0,Closed-book,citation_validity,Citation validity (micro),100,%,,,,0,
+G0,Closed-book,abstained,Abstention rate,100,%,19.0000000000,12.0000000000,27.0000000000,10000,100
+G0,Closed-book,latency,Mean end-to-end latency,100,s,1.2754868846,1.1321082409,1.4381455502,10000,100
+G0,Closed-book,tool_calls,Mean tool calls,100,calls/question,0.0000000000,0.0000000000,0.0000000000,10000,100
+G1,BM25,em,Exact match,100,%,29.0000000000,21.0000000000,38.0000000000,10000,100
+G1,BM25,answer_f1,Answer F1,100,%,47.4728771229,39.2310572761,55.8685064935,10000,100
+G1,BM25,doc_recall_10,Document recall@10,100,%,78.5000000000,73.0000000000,83.5000000000,10000,100
+G1,BM25,exposed_doc_recall,Exposed document recall,100,%,78.5000000000,73.0000000000,83.5000000000,10000,100
+G1,BM25,support_precision,Supporting fact precision,100,%,71.3333333333,62.5000000000,79.5000000000,10000,100
+G1,BM25,support_recall,Supporting fact recall,100,%,49.7500000000,42.5000000000,57.1666666667,10000,100
+G1,BM25,support_f1,Supporting fact F1,100,%,56.4666666667,49.0333333333,63.8333333333,10000,100
+G1,BM25,citation_validity,Citation validity (micro),100,%,100.0000000000,100.0000000000,100.0000000000,10000,123
+G1,BM25,abstained,Abstention rate,100,%,30.0000000000,21.0000000000,39.0000000000,10000,100
+G1,BM25,latency,Mean end-to-end latency,100,s,1.4702829283,1.3115194907,1.6755246362,10000,100
+G1,BM25,tool_calls,Mean tool calls,100,calls/question,0.0000000000,0.0000000000,0.0000000000,10000,100
+G2,Dense,em,Exact match,100,%,35.0000000000,26.0000000000,45.0000000000,10000,100
+G2,Dense,answer_f1,Answer F1,100,%,55.3880952381,47.3926190476,63.4777976190,10000,100
+G2,Dense,doc_recall_10,Document recall@10,100,%,85.0000000000,80.0000000000,90.0000000000,10000,100
+G2,Dense,exposed_doc_recall,Exposed document recall,100,%,85.0000000000,80.0000000000,90.0000000000,10000,100
+G2,Dense,support_precision,Supporting fact precision,100,%,75.3333333333,67.0000000000,83.1666666667,10000,100
+G2,Dense,support_recall,Supporting fact recall,100,%,54.8333333333,47.4166666667,62.0000000000,10000,100
+G2,Dense,support_f1,Supporting fact F1,100,%,61.2666666667,53.8666666667,68.3333333333,10000,100
+G2,Dense,citation_validity,Citation validity (micro),100,%,100.0000000000,100.0000000000,100.0000000000,10000,140
+G2,Dense,abstained,Abstention rate,100,%,17.0000000000,10.0000000000,25.0000000000,10000,100
+G2,Dense,latency,Mean end-to-end latency,100,s,1.5188584979,1.4096927541,1.6363316369,10000,100
+G2,Dense,tool_calls,Mean tool calls,100,calls/question,0.0000000000,0.0000000000,0.0000000000,10000,100
+G3,Hybrid,em,Exact match,100,%,39.0000000000,30.0000000000,49.0000000000,10000,100
+G3,Hybrid,answer_f1,Answer F1,100,%,58.2822472849,50.2640329992,66.4302088555,10000,100
+G3,Hybrid,doc_recall_10,Document recall@10,100,%,88.0000000000,83.0000000000,92.5000000000,10000,100
+G3,Hybrid,exposed_doc_recall,Exposed document recall,100,%,88.0000000000,83.0000000000,92.5000000000,10000,100
+G3,Hybrid,support_precision,Supporting fact precision,100,%,76.6666666667,68.5000000000,84.5000000000,10000,100
+G3,Hybrid,support_recall,Supporting fact recall,100,%,59.2500000000,51.6666666667,66.8333333333,10000,100
+G3,Hybrid,support_f1,Supporting fact F1,100,%,64.6904761905,57.2333333333,71.9240476190,10000,100
+G3,Hybrid,citation_validity,Citation validity (micro),100,%,100.0000000000,100.0000000000,100.0000000000,10000,147
+G3,Hybrid,abstained,Abstention rate,100,%,15.0000000000,8.0000000000,22.0000000000,10000,100
+G3,Hybrid,latency,Mean end-to-end latency,100,s,1.7421093021,1.5008213219,2.0660651839,10000,100
+G3,Hybrid,tool_calls,Mean tool calls,100,calls/question,0.0000000000,0.0000000000,0.0000000000,10000,100
+G4,Agentic,em,Exact match,100,%,44.0000000000,34.0000000000,54.0000000000,10000,100
+G4,Agentic,answer_f1,Answer F1,100,%,66.3550505051,59.0023484848,73.6092189755,10000,100
+G4,Agentic,doc_recall_10,Document recall@10,100,%,88.0000000000,83.0000000000,92.5000000000,10000,100
+G4,Agentic,exposed_doc_recall,Exposed document recall,100,%,91.5000000000,87.0000000000,95.5000000000,10000,100
+G4,Agentic,support_precision,Supporting fact precision,100,%,83.8333333333,76.6666666667,90.3333333333,10000,100
+G4,Agentic,support_recall,Supporting fact recall,100,%,61.7500000000,54.8333333333,68.3333333333,10000,100
+G4,Agentic,support_f1,Supporting fact F1,100,%,68.4238095238,61.8898809524,74.5333333333,10000,100
+G4,Agentic,citation_validity,Citation validity (micro),100,%,100.0000000000,100.0000000000,100.0000000000,10000,154
+G4,Agentic,abstained,Abstention rate,100,%,7.0000000000,2.0000000000,12.0000000000,10000,100
+G4,Agentic,latency,Mean end-to-end latency,100,s,1.9061634629,1.7030400596,2.1362861595,10000,100
+G4,Agentic,tool_calls,Mean tool calls,100,calls/question,0.2100000000,0.0900000000,0.3500000000,10000,100

@@ -1,0 +1,7 @@
+{
+  "n_questions": 100,
+  "agentic_questions_with_tools": 12,
+  "agentic_total_tool_calls": 21,
+  "agentic_recall_improved_vs_hybrid": 7,
+  "agentic_recall_worsened_vs_hybrid": 0
+}

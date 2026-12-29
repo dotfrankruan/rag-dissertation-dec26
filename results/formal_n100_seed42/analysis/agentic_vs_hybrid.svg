@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="395" viewBox="0 0 900 395" role="img">
+<title>Agentic versus Hybrid: paired differences</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums">
+<text x="22.00" y="32.00" font-size="22" fill="#152536" text-anchor="start" font-weight="700">Agentic versus Hybrid</text>
+<text x="22.00" y="54.00" font-size="13" fill="#586675" text-anchor="start" font-weight="400">Paired differences in percentage points; 100 questions; 95% bootstrap intervals</text>
+<text x="22.00" y="86.00" font-size="13" fill="#586675" text-anchor="start" font-weight="700">Metric</text>
+<text x="878.00" y="86.00" font-size="13" fill="#586675" text-anchor="end" font-weight="700">Difference [95% CI]</text>
+<line x1="229.00" y1="100.00" x2="229.00" y2="315.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="229.00" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">-15</text>
+<line x1="302.17" y1="100.00" x2="302.17" y2="315.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="302.17" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">-10</text>
+<line x1="375.33" y1="100.00" x2="375.33" y2="315.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="375.33" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">-5</text>
+<line x1="448.50" y1="100.00" x2="448.50" y2="315.00" stroke="#586675" stroke-width="1.7" stroke-dasharray="4 3"/>
+<text x="448.50" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">0</text>
+<line x1="521.67" y1="100.00" x2="521.67" y2="315.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="521.67" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">+5</text>
+<line x1="594.83" y1="100.00" x2="594.83" y2="315.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="594.83" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">+10</text>
+<line x1="668.00" y1="100.00" x2="668.00" y2="315.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="668.00" y="336.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">+15</text>
+<text x="215.00" y="121.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">Exact match</text>
+<line x1="419.23" y1="116.00" x2="624.10" y2="116.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="419.23" y1="111.00" x2="419.23" y2="121.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="624.10" y1="111.00" x2="624.10" y2="121.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="521.67" cy="116.00" r="5" fill="#2865A8"/>
+<text x="878.00" y="121.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">+5.0 [-2.0, +12.0]</text>
+<text x="215.00" y="165.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">Answer F1</text>
+<line x1="485.91" y1="160.00" x2="656.09" y2="160.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="485.91" y1="155.00" x2="485.91" y2="165.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="656.09" y1="155.00" x2="656.09" y2="165.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="566.63" cy="160.00" r="5" fill="#2865A8"/>
+<text x="878.00" y="165.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">+8.1 [+2.6, +14.2]</text>
+<text x="215.00" y="209.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">Exposed document recall</text>
+<line x1="463.13" y1="204.00" x2="536.30" y2="204.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="463.13" y1="199.00" x2="463.13" y2="209.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="536.30" y1="199.00" x2="536.30" y2="209.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="499.72" cy="204.00" r="5" fill="#2865A8"/>
+<text x="878.00" y="209.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">+3.5 [+1.0, +6.0]</text>
+<text x="215.00" y="253.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">Supporting fact F1</text>
+<line x1="427.04" y1="248.00" x2="587.03" y2="248.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="427.04" y1="243.00" x2="427.04" y2="253.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="587.03" y1="243.00" x2="587.03" y2="253.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="503.13" cy="248.00" r="5" fill="#2865A8"/>
+<text x="878.00" y="253.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">+3.7 [-1.5, +9.5]</text>
+<text x="215.00" y="297.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">Abstention rate</text>
+<line x1="243.63" y1="292.00" x2="419.23" y2="292.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="243.63" y1="287.00" x2="243.63" y2="297.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="419.23" y1="287.00" x2="419.23" y2="297.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="331.43" cy="292.00" r="5" fill="#2865A8"/>
+<text x="878.00" y="297.00" font-size="14" fill="#152536" text-anchor="end" font-weight="400">-8.0 [-14.0, -2.0]</text>
+<text x="22.00" y="382.00" font-size="12" fill="#586675" text-anchor="start" font-weight="400">Difference = Agentic − Hybrid. Lower abstention is not necessarily better unless answers are accurate.</text>
+</g>
+</svg>

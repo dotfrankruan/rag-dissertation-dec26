@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="364" viewBox="0 0 1108 364" role="img">
+<title>Evidence retrieval and citation performance</title>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<g font-family="Arial, Helvetica, sans-serif" font-variant-numeric="tabular-nums">
+<text x="22.00" y="32.00" font-size="21" fill="#152536" text-anchor="start" font-weight="700">Evidence retrieval and citation performance</text>
+<text x="22.00" y="53.00" font-size="13" fill="#586675" text-anchor="start" font-weight="400">Paired sample of 100 questions; point estimates and 95% bootstrap intervals</text>
+<text x="129.00" y="127.00" font-size="15" fill="#152536" text-anchor="end" font-weight="400">BM25</text>
+<text x="129.00" y="172.00" font-size="15" fill="#152536" text-anchor="end" font-weight="400">Dense</text>
+<text x="129.00" y="217.00" font-size="15" fill="#152536" text-anchor="end" font-weight="400">Hybrid</text>
+<text x="129.00" y="262.00" font-size="15" fill="#152536" text-anchor="end" font-weight="700">Agentic</text>
+<text x="142.00" y="88.00" font-size="14" fill="#152536" text-anchor="start" font-weight="700">Document recall@10</text>
+<line x1="142.00" y1="105.00" x2="142.00" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="142.00" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">0%</text>
+<line x1="201.25" y1="105.00" x2="201.25" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="201.25" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">25%</text>
+<line x1="260.50" y1="105.00" x2="260.50" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="260.50" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">50%</text>
+<line x1="319.75" y1="105.00" x2="319.75" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="319.75" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">75%</text>
+<line x1="379.00" y1="105.00" x2="379.00" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="379.00" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">100%</text>
+<line x1="315.01" y1="122.00" x2="339.89" y2="122.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="315.01" y1="117.00" x2="315.01" y2="127.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="339.89" y1="117.00" x2="339.89" y2="127.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="328.04" cy="122.00" r="5" fill="#2865A8"/>
+<text x="440.00" y="127.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">78.5%</text>
+<line x1="331.60" y1="167.00" x2="355.30" y2="167.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="331.60" y1="162.00" x2="331.60" y2="172.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="355.30" y1="162.00" x2="355.30" y2="172.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="343.45" cy="167.00" r="5" fill="#2865A8"/>
+<text x="440.00" y="172.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">85.0%</text>
+<line x1="338.71" y1="212.00" x2="361.23" y2="212.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="338.71" y1="207.00" x2="338.71" y2="217.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="361.23" y1="207.00" x2="361.23" y2="217.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="350.56" cy="212.00" r="5" fill="#2865A8"/>
+<text x="440.00" y="217.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">88.0%</text>
+<line x1="338.71" y1="257.00" x2="361.23" y2="257.00" stroke="#B35B19" stroke-width="2"/>
+<line x1="338.71" y1="252.00" x2="338.71" y2="262.00" stroke="#B35B19" stroke-width="2"/>
+<line x1="361.23" y1="252.00" x2="361.23" y2="262.00" stroke="#B35B19" stroke-width="2"/>
+<path d="M350.56,251.00 L356.56,257.00 L350.56,263.00 L344.56,257.00 Z" fill="#B35B19"/>
+<text x="440.00" y="262.00" font-size="13" fill="#152536" text-anchor="end" font-weight="700">88.0%</text>
+<text x="465.00" y="88.00" font-size="14" fill="#152536" text-anchor="start" font-weight="700">Exposed document recall</text>
+<line x1="465.00" y1="105.00" x2="465.00" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="465.00" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">0%</text>
+<line x1="524.25" y1="105.00" x2="524.25" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="524.25" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">25%</text>
+<line x1="583.50" y1="105.00" x2="583.50" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="583.50" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">50%</text>
+<line x1="642.75" y1="105.00" x2="642.75" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="642.75" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">75%</text>
+<line x1="702.00" y1="105.00" x2="702.00" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="702.00" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">100%</text>
+<line x1="638.01" y1="122.00" x2="662.89" y2="122.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="638.01" y1="117.00" x2="638.01" y2="127.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="662.89" y1="117.00" x2="662.89" y2="127.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="651.04" cy="122.00" r="5" fill="#2865A8"/>
+<text x="763.00" y="127.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">78.5%</text>
+<line x1="654.60" y1="167.00" x2="678.30" y2="167.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="654.60" y1="162.00" x2="654.60" y2="172.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="678.30" y1="162.00" x2="678.30" y2="172.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="666.45" cy="167.00" r="5" fill="#2865A8"/>
+<text x="763.00" y="172.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">85.0%</text>
+<line x1="661.71" y1="212.00" x2="684.23" y2="212.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="661.71" y1="207.00" x2="661.71" y2="217.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="684.23" y1="207.00" x2="684.23" y2="217.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="673.56" cy="212.00" r="5" fill="#2865A8"/>
+<text x="763.00" y="217.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">88.0%</text>
+<line x1="671.19" y1="257.00" x2="691.34" y2="257.00" stroke="#B35B19" stroke-width="2"/>
+<line x1="671.19" y1="252.00" x2="671.19" y2="262.00" stroke="#B35B19" stroke-width="2"/>
+<line x1="691.34" y1="252.00" x2="691.34" y2="262.00" stroke="#B35B19" stroke-width="2"/>
+<path d="M681.86,251.00 L687.86,257.00 L681.86,263.00 L675.86,257.00 Z" fill="#B35B19"/>
+<text x="763.00" y="262.00" font-size="13" fill="#152536" text-anchor="end" font-weight="700">91.5%</text>
+<text x="788.00" y="88.00" font-size="14" fill="#152536" text-anchor="start" font-weight="700">Supporting fact F1</text>
+<line x1="788.00" y1="105.00" x2="788.00" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="788.00" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">0%</text>
+<line x1="847.25" y1="105.00" x2="847.25" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="847.25" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">25%</text>
+<line x1="906.50" y1="105.00" x2="906.50" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="906.50" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">50%</text>
+<line x1="965.75" y1="105.00" x2="965.75" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="965.75" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">75%</text>
+<line x1="1025.00" y1="105.00" x2="1025.00" y2="280.00" stroke="#DDE3E9" stroke-width="1"/>
+<text x="1025.00" y="300.00" font-size="11" fill="#586675" text-anchor="middle" font-weight="400">100%</text>
+<line x1="904.21" y1="122.00" x2="939.29" y2="122.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="904.21" y1="117.00" x2="904.21" y2="127.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="939.29" y1="117.00" x2="939.29" y2="127.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="921.83" cy="122.00" r="5" fill="#2865A8"/>
+<text x="1086.00" y="127.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">56.5%</text>
+<line x1="915.66" y1="167.00" x2="949.95" y2="167.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="915.66" y1="162.00" x2="915.66" y2="172.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="949.95" y1="162.00" x2="949.95" y2="172.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="933.20" cy="167.00" r="5" fill="#2865A8"/>
+<text x="1086.00" y="172.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">61.3%</text>
+<line x1="923.64" y1="212.00" x2="958.46" y2="212.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="923.64" y1="207.00" x2="923.64" y2="217.00" stroke="#2865A8" stroke-width="2"/>
+<line x1="958.46" y1="207.00" x2="958.46" y2="217.00" stroke="#2865A8" stroke-width="2"/>
+<circle cx="941.32" cy="212.00" r="5" fill="#2865A8"/>
+<text x="1086.00" y="217.00" font-size="13" fill="#152536" text-anchor="end" font-weight="400">64.7%</text>
+<line x1="934.68" y1="257.00" x2="964.64" y2="257.00" stroke="#B35B19" stroke-width="2"/>
+<line x1="934.68" y1="252.00" x2="934.68" y2="262.00" stroke="#B35B19" stroke-width="2"/>
+<line x1="964.64" y1="252.00" x2="964.64" y2="262.00" stroke="#B35B19" stroke-width="2"/>
+<path d="M950.16,251.00 L956.16,257.00 L950.16,263.00 L944.16,257.00 Z" fill="#B35B19"/>
+<text x="1086.00" y="262.00" font-size="13" fill="#152536" text-anchor="end" font-weight="700">68.4%</text>
+<text x="22.00" y="350.00" font-size="12" fill="#586675" text-anchor="start" font-weight="400">Orange diamonds identify Agentic; intervals are pointwise, not multiplicity-adjusted.</text>
+</g>
+</svg>

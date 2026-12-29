@@ -1,0 +1,6 @@
+group,reference_group,both_correct,only_group_correct,only_reference_correct,both_incorrect
+G1,G0,15,14,7,64
+G2,G1,24,11,5,60
+G3,G2,29,10,6,55
+G4,G3,35,9,4,52
+G4,G0,19,25,3,53

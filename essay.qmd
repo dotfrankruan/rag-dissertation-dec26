@@ -177,3 +177,92 @@ The following configuration is used for hybrid retrieval.
 | Final retrieval size | 10 |
 
 All three retrieval strategies return up to ten documents per query to maintain a consistent retrieval budget.
+
+### Agentic Retrieval
+
+Agentic retrieval extends the hybrid retrieval strategy by using the same initial set of retrieved documents as the hybrid retrieval pipeline. This design facilitates the evaluation of whether additional autonomous retrieval can improve question-answering performance.
+
+Two retrieval tools are implemented in this study. The `search` tool allows the LLM to construct additional search queries and retrieve relevant documents using BM25. The `get_document` tool allows the LLM to re-access previously retrieved documents with sentence-level identifiers. Together, these tools provide the agent with controlled access to the document corpus.
+
+The agent is limited to a maximum of three additional tool calls and autonomously determines whether further evidence is required. Once the tool budget is exhausted, the agent must either provide an answer or abstain without further retrieval. The agent is not provided with access to external information sources or reference annotations.
+
+```{mermaid}
+flowchart TD
+    A[Input Question] --> B[Hybrid Retrieval]
+    B --> C[Top 10 Documents]
+    C --> D[LLM]
+    D --> E{Model Decision}
+
+    E -->|Answer| F[Answer and Citations]
+    E -->|Abstain| G[Abstention]
+    E -->|Tool Call| H{Select Tool}
+
+    H --> I[BM25 Search]
+    H --> J[Get Document]
+
+    I --> K[Top 3 Documents]
+    J --> L[Original Document]
+
+    K --> M[Update Context]
+    L --> M
+    M --> N{Tool Budget Remaining?}
+
+    N -->|Yes| D
+    N -->|No| O[LLM without Tools]
+
+    O --> P{Final Decision}
+    P -->|Answer| F
+    P -->|Abstain| G
+```
+
+## Answer Generation
+
+Controlled generation is employed in this study. The same LLM is used across all experimental groups to reduce the influence of differences between generative models. For the RAG pipelines, the system prompt instructs the model to:
+
+- Answer questions using only the retrieved documents.
+- Provide supporting evidence for factual statements.
+- Abstain when the available evidence is insufficient rather than speculate.
+
+Structured output is used to ensure that responses follow a consistent format, facilitating automated evaluation of both generated answers and supporting citations.
+
+```json
+{
+  "status": "answered",
+  "answer": "yes",
+  "citations": [
+    {
+      "document": "D1",
+      "sentence_id": 0
+    },
+    {
+      "document": "D4",
+      "sentence_id": 0
+    }
+  ]
+}
+```
+
+| Field | Description |
+| --- | --- |
+| `status` | Answered or abstained |
+| `answer` | Generated answer |
+| `citations` | Supporting document and sentence identifiers |
+
+A closed-book baseline is also established, in which the model answers questions using its parametric knowledge without access to external documents or retrieval tools. This baseline enables comparisons between retrieval-augmented generation and generation without retrieval.
+
+## Evaluation Metrics
+
+
+
+## Statistical Analysis
+
+# Experimental Setup
+## Experimental Groups
+## Sampling Strategy
+## Implementation and Configuration
+## Computing Environment
+
+# Results
+# Discussion
+# Limitations
+# Conclusion
