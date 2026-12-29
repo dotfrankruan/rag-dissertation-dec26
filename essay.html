@@ -208,8 +208,16 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#effectiveness-of-retrieval-augmentation" id="toc-effectiveness-of-retrieval-augmentation" class="nav-link" data-scroll-target="#effectiveness-of-retrieval-augmentation"><span class="header-section-number">6.1</span> Effectiveness of Retrieval Augmentation</a></li>
   <li><a href="#effectiveness-of-agentic-retrieval" id="toc-effectiveness-of-agentic-retrieval" class="nav-link" data-scroll-target="#effectiveness-of-agentic-retrieval"><span class="header-section-number">6.2</span> Effectiveness of Agentic Retrieval</a></li>
+  <li><a href="#practical-implications" id="toc-practical-implications" class="nav-link" data-scroll-target="#practical-implications"><span class="header-section-number">6.3</span> Practical Implications</a></li>
   </ul></li>
-  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7</span> Limitations</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7</span> Limitations</a>
+  <ul class="collapse">
+  <li><a href="#dataset-and-sample-size" id="toc-dataset-and-sample-size" class="nav-link" data-scroll-target="#dataset-and-sample-size"><span class="header-section-number">7.1</span> Dataset and Sample Size</a></li>
+  <li><a href="#model-dependency" id="toc-model-dependency" class="nav-link" data-scroll-target="#model-dependency"><span class="header-section-number">7.2</span> Model Dependency</a></li>
+  <li><a href="#potential-knowledge-contamination" id="toc-potential-knowledge-contamination" class="nav-link" data-scroll-target="#potential-knowledge-contamination"><span class="header-section-number">7.3</span> Potential Knowledge Contamination</a></li>
+  <li><a href="#experimental-controls" id="toc-experimental-controls" class="nav-link" data-scroll-target="#experimental-controls"><span class="header-section-number">7.4</span> Experimental Controls</a></li>
+  <li><a href="#evaluation-and-statistical-limitations" id="toc-evaluation-and-statistical-limitations" class="nav-link" data-scroll-target="#evaluation-and-statistical-limitations"><span class="header-section-number">7.5</span> Evaluation and Statistical Limitations</a></li>
+  </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8</span> Conclusion</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -1420,16 +1428,45 @@ Figure&nbsp;4: Paired differences between Agentic and Hybrid retrieval.
 <h1 data-number="6"><span class="header-section-number">6</span> Discussion</h1>
 <section id="effectiveness-of-retrieval-augmentation" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="effectiveness-of-retrieval-augmentation"><span class="header-section-number">6.1</span> Effectiveness of Retrieval Augmentation</h2>
-<p>It is not hard to notice that all retrieval-augmenation groups have a higher score than closed-book group. This may be due to the fact that relying solely on LLMs’ parametric knowledge does not guarantee reliability when answering knowledge-intensive questions. External documents offers the model with extra evidence which allows the model to answer with solid foundations.</p>
-<p>However, the pairing mechanism of Dense and BM25 is not exactly the same. Hybrid may have utilized the complementarity of both.</p>
+<p>All retrieval-augmented groups achieved higher observed answer accuracy scores than the closed-book baseline. This may be attributed to the fact that relying solely on the parametric knowledge of LLMs does not guarantee reliability when answering knowledge-intensive questions. External documents provide additional evidence upon which the models can base their responses.</p>
+<p>Furthermore, dense retrieval and BM25 rely on different relevance estimation mechanisms. The improved performance of hybrid retrieval may reflect the complementary strengths of semantic and lexical matching.</p>
 </section>
 <section id="effectiveness-of-agentic-retrieval" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="effectiveness-of-agentic-retrieval"><span class="header-section-number">6.2</span> Effectiveness of Agentic Retrieval</h2>
-<p>Our results indicated that Agentic has obvious advantages in Answer F1 and Exposed Document Recall. Among the 100 test questions, the model only performed additional tool calls</p>
+<p>The experimental results suggest that agentic retrieval improves Answer F1 and Exposed Document Recall under the evaluated conditions. Among the 100 evaluation questions, the model performed additional tool calls for only 12 questions.</p>
+<p>Providing the model with autonomous retrieval capabilities may therefore enable selective acquisition of additional information based on the evidence already available, rather than requiring additional retrieval for every question.</p>
+<p>However, compared with hybrid retrieval, agentic retrieval introduces both autonomous decision-making and additional retrieval opportunities. The current experimental design cannot isolate the individual contributions of these two factors to the observed performance improvements. Future experiments could compare agentic and non-agentic pipelines under equivalent retrieval budgets.</p>
+</section>
+<section id="practical-implications" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="practical-implications"><span class="header-section-number">6.3</span> Practical Implications</h2>
+<p>In enterprise document-based question answering, limiting retrieval to a single stage may leave critical evidence undiscovered. Agentic retrieval offers a potential mechanism for obtaining additional evidence when the initially retrieved information is insufficient. A predefined tool call budget can help constrain retrieval overhead, while sentence-level citations facilitate the tracing of generated answers back to their source documents.</p>
+<p>Nevertheless, these findings should be interpreted as potential implications rather than demonstrated effectiveness in enterprise environments, as the experimental dataset does not directly represent real-world enterprise document collections.</p>
 </section>
 </section>
 <section id="limitations" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Limitations</h1>
+<section id="dataset-and-sample-size" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="dataset-and-sample-size"><span class="header-section-number">7.1</span> Dataset and Sample Size</h2>
+<p>The formal experiment includes only 100 randomly sampled questions, resulting in a relatively small sample size. HotpotQA, the dataset used in this study, is derived from publicly available Wikipedia content and does not directly represent real-world enterprise document collections. Furthermore, this study constructs a shared retrieval corpus from its distractor validation split, which differs from the original HotpotQA evaluation protocol.</p>
+</section>
+<section id="model-dependency" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="model-dependency"><span class="header-section-number">7.2</span> Model Dependency</h2>
+<p>Only one embedding model and one generative model are evaluated, with a fixed embedding dimensionality of 1,024. The findings therefore cannot be assumed to generalize to other models, embedding dimensions, or model combinations. The generative model is proprietary and externally hosted. Potential changes in its deployment and the stochastic nature of generation limit the exact reproducibility of generated responses.</p>
+</section>
+<section id="potential-knowledge-contamination" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="potential-knowledge-contamination"><span class="header-section-number">7.3</span> Potential Knowledge Contamination</h2>
+<p>HotpotQA is a publicly available dataset whose content may have been included in the training data of the generative model. Although the retrieval-augmented pipelines instruct the model to answer using only the supplied evidence, it cannot be guaranteed that the model’s responses are entirely independent of its existing parametric knowledge.</p>
+</section>
+<section id="experimental-controls" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="experimental-controls"><span class="header-section-number">7.4</span> Experimental Controls</h2>
+<p>The agentic retrieval group has an additional retrieval budget, whereas the hybrid retrieval group does not. Consequently, the individual contributions of autonomous decision-making and access to additional documents cannot be isolated.</p>
+<p>Future studies could introduce non-agentic control groups with equivalent retrieval budgets to investigate these two factors independently.</p>
+</section>
+<section id="evaluation-and-statistical-limitations" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="evaluation-and-statistical-limitations"><span class="header-section-number">7.5</span> Evaluation and Statistical Limitations</h2>
+<p>EM and Answer F1 are based on textual matching and cannot fully capture the semantic correctness of generated answers. Supporting Fact F1 relies on reference evidence annotations, which may not encompass all valid supporting evidence. Citation Validity verifies the existence of referenced documents and sentence identifiers but does not assess whether the cited evidence actually supports the generated answer.</p>
+<p>The bootstrap analysis does not account for variability introduced by repeated LLM generation, and no adjustment for multiple comparisons is applied. Furthermore, measured API latency may be influenced by network conditions and the performance of the remote service.</p>
+</section>
 </section>
 <section id="conclusion" class="level1 unnumbered" data-number="8">
 

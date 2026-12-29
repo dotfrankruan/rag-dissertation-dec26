@@ -645,26 +645,48 @@ Although improvements in EM and Supporting Fact F1 were also observed, their con
 
 ## Effectiveness of Retrieval Augmentation
 
-It is not hard to notice that all retrieval-augmenation groups have a higher score than closed-book group. This may be due to the fact that relying solely on LLMs' parametric knowledge does not guarantee reliability when answering knowledge-intensive questions. External documents offers the model with extra evidence which allows the model to answer with solid foundations. 
+All retrieval-augmented groups achieved higher observed answer accuracy scores than the closed-book baseline. This may be attributed to the fact that relying solely on the parametric knowledge of LLMs does not guarantee reliability when answering knowledge-intensive questions. External documents provide additional evidence upon which the models can base their responses.
 
-However, the pairing mechanism of Dense and BM25 is not exactly the same. Hybrid may have utilized the complementarity of both. 
+Furthermore, dense retrieval and BM25 rely on different relevance estimation mechanisms. The improved performance of hybrid retrieval may reflect the complementary strengths of semantic and lexical matching.
 
-## Effectiveness of Agentic Retrieval 
+## Effectiveness of Agentic Retrieval
 
-Our results indicated that Agentic has obvious advantages in Answer F1 and Exposed Document Recall. Among the 100 test questions, the model only performed additional tool calls on 12 questions.
+The experimental results suggest that agentic retrieval improves Answer F1 and Exposed Document Recall under the evaluated conditions. Among the 100 evaluation questions, the model performed additional tool calls for only 12 questions.
 
-Therefore, giving the model capability to search autonomously may allow the model to gather more information according to what it already had without needing to perform extra search for every single question.
+Providing the model with autonomous retrieval capabilities may therefore enable selective acquisition of additional information based on the evidence already available, rather than requiring additional retrieval for every question.
 
-However, Agentic, compared with Hybrid, has both capability of making decisions on its own and chances to perform extra searches. We were not sure where exactly the performance boost lies in.
+However, compared with hybrid retrieval, agentic retrieval introduces both autonomous decision-making and additional retrieval opportunities. The current experimental design cannot isolate the individual contributions of these two factors to the observed performance improvements. Future experiments could compare agentic and non-agentic pipelines under equivalent retrieval budgets.
 
 ## Practical Implications
 
-In enterprise practices, only allowing the LLMs to search once may result in the loss of crucial evidences. Agentic Retrieval allows the models to search for more evidence when the model thinks it needs. Limited budget in tool calls makes restricting operating cost easier. And sentence-level quotation facilitates the process of tracing back the original material of the answers.
+In enterprise document-based question answering, limiting retrieval to a single stage may leave critical evidence undiscovered. Agentic retrieval offers a potential mechanism for obtaining additional evidence when the initially retrieved information is insufficient. A predefined tool call budget can help constrain retrieval overhead, while sentence-level citations facilitate the tracing of generated answers back to their source documents.
 
-This study does not represent the actual usage in enterprise use cases.
+Nevertheless, these findings should be interpreted as potential implications rather than demonstrated effectiveness in enterprise environments, as the experimental dataset does not directly represent real-world enterprise document collections.
 
 # Limitations
 
+## Dataset and Sample Size
 
+The formal experiment includes only 100 randomly sampled questions, resulting in a relatively small sample size. HotpotQA, the dataset used in this study, is derived from publicly available Wikipedia content and does not directly represent real-world enterprise document collections. Furthermore, this study constructs a shared retrieval corpus from its distractor validation split, which differs from the original HotpotQA evaluation protocol.
+
+## Model Dependency
+
+Only one embedding model and one generative model are evaluated, with a fixed embedding dimensionality of 1,024. The findings therefore cannot be assumed to generalize to other models, embedding dimensions, or model combinations. The generative model is proprietary and externally hosted. Potential changes in its deployment and the stochastic nature of generation limit the exact reproducibility of generated responses.
+
+## Potential Knowledge Contamination
+
+HotpotQA is a publicly available dataset whose content may have been included in the training data of the generative model. Although the retrieval-augmented pipelines instruct the model to answer using only the supplied evidence, it cannot be guaranteed that the model's responses are entirely independent of its existing parametric knowledge.
+
+## Experimental Controls
+
+The agentic retrieval group has an additional retrieval budget, whereas the hybrid retrieval group does not. Consequently, the individual contributions of autonomous decision-making and access to additional documents cannot be isolated.
+
+Future studies could introduce non-agentic control groups with equivalent retrieval budgets to investigate these two factors independently.
+
+## Evaluation and Statistical Limitations
+
+EM and Answer F1 are based on textual matching and cannot fully capture the semantic correctness of generated answers. Supporting Fact F1 relies on reference evidence annotations, which may not encompass all valid supporting evidence. Citation Validity verifies the existence of referenced documents and sentence identifiers but does not assess whether the cited evidence actually supports the generated answer.
+
+The bootstrap analysis does not account for variability introduced by repeated LLM generation, and no adjustment for multiple comparisons is applied. Furthermore, measured API latency may be influenced by network conditions and the performance of the remote service.
 
 # Conclusion
