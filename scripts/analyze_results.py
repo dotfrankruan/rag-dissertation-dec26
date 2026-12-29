@@ -510,7 +510,8 @@ def main():
                ["doc_recall_10", "exposed_doc_recall", "support_f1"], GROUPS[1:],
                "Evidence retrieval and citation performance", n)
     panel_plot(out / "runtime_performance.svg", summaries,
-               ["latency", "tool_calls"], GROUPS, "End-to-end latency and tool use", n)
+               ["latency", "tool_calls", "abstained"], GROUPS,
+               "Operational performance", n)
     difference_plot(out / "agentic_vs_hybrid.svg", contrasts, n)
 
     print("\nAgentic minus Hybrid (pointwise 95% bootstrap intervals):")

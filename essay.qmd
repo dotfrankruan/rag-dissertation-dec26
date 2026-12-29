@@ -252,17 +252,395 @@ A closed-book baseline is also established, in which the model answers questions
 
 ## Evaluation Metrics
 
+### Answer Accuracy
 
+Two metrics are used to evaluate the quality of the generated
+answers: Exact Match (EM) and token-level F1.
+
+Exact Match determines whether the generated answer is identical
+to the reference answer after normalization. Normalization
+includes lowercasing, removing ASCII punctuation and English
+articles, and standardizing whitespace.
+
+$$
+\mathrm{EM} =
+\begin{cases}
+1, & \operatorname{norm}(\hat{a}) = \operatorname{norm}(a) \\
+0, & \text{otherwise}
+\end{cases}
+$$
+
+where $\hat{a}$ denotes the generated answer and $a$ denotes
+the reference answer.
+
+Unlike Exact Match, token-level F1 accounts for partial overlap
+between the generated answer and the reference answer.
+
+$$
+P = \frac{m}{n_p}, \qquad
+R = \frac{m}{n_r}
+$$
+
+$$
+F_1 = \frac{2PR}{P+R}
+$$
+
+where $m$ denotes the number of overlapping tokens, $n_p$
+denotes the number of predicted tokens, and $n_r$ denotes
+the number of reference tokens. Token overlap is counted
+with multiplicity.
+
+F1 is set to zero when there is no token overlap. Mismatched
+normalized answers involving "yes", "no", or "noanswer" also
+receive an F1 score of zero. Abstentions are treated as empty
+predictions for answer scoring.
+
+Both EM and F1 are averaged across all evaluation questions.
+
+### Evidence Retrieval and Citation Quality
+
+Document-level recall is used to assess whether the retrieval
+pipeline retrieves the documents containing the reference
+supporting facts.
+
+$$
+R_{\mathrm{doc}} =
+\frac{|D_{\mathrm{retrieved}} \cap D_{\mathrm{gold}}|}
+{|D_{\mathrm{gold}}|}
+$$
+
+where $D_{\mathrm{retrieved}}$ denotes the set of retrieved
+document identifiers and $D_{\mathrm{gold}}$ denotes the set
+of document identifiers associated with the reference
+supporting facts.
+
+Two forms of document recall are evaluated: Document Recall@10,
+which considers the initial ten retrieved documents, and
+Exposed Document Recall, which considers all unique documents
+provided to the model, including those obtained through
+additional retrieval.
+
+Supporting Fact F1 is used to evaluate citation quality at the
+sentence level. Each supporting fact is represented by a pair
+consisting of a document identifier and a sentence identifier.
+
+$$
+P_s = \frac{|S_{\mathrm{pred}} \cap S_{\mathrm{gold}}|}
+{|S_{\mathrm{pred}}|}
+$$
+
+$$
+R_s = \frac{|S_{\mathrm{pred}} \cap S_{\mathrm{gold}}|}
+{|S_{\mathrm{gold}}|}
+$$
+
+$$
+F_{1,s} = \frac{2P_sR_s}{P_s+R_s}
+$$
+
+where $S_{\mathrm{pred}}$ and $S_{\mathrm{gold}}$ denote the
+sets of predicted and reference supporting facts, respectively.
+Duplicate citations are removed when constructing these sets.
+Scores are set to zero when the relevant denominator is zero.
+
+Citation Validity measures the proportion of returned citations
+that reference existing documents and valid sentence identifiers.
+
+$$
+\mathrm{CV} =
+\frac{\sum_{i=1}^{N} V_i}
+{\sum_{i=1}^{N} C_i}
+$$
+
+where $V_i$ and $C_i$ denote the number of valid citations and
+the total number of returned citations for question $i$,
+respectively.
+
+Document recall and Supporting Fact F1 are averaged across
+evaluation questions, whereas Citation Validity is aggregated
+across all returned citations.
+
+Citation Validity does not establish whether the referenced
+evidence actually supports the generated answer. Supporting
+Fact F1 measures agreement with the reference annotations
+rather than exhaustive factual grounding.
+
+These evidence-related metrics are not applicable to the
+closed-book baseline.
+
+### Operational Metrics
+
+In addition to answer accuracy and evidence retrieval quality,
+three operational metrics are used to evaluate the behavior
+and overhead of each pipeline.
+
+| Metric | Description |
+| --- | --- |
+| Abstention Rate | Proportion of questions for which the model abstains from answering. |
+| Mean Latency | Average end-to-end execution time per question, including retrieval, generation, additional tool calls, and any retry overhead. |
+| Mean Tool Calls | Average number of additional retrieval tool calls per question. |
+
+These metrics complement the accuracy-related metrics by
+characterizing the trade-off between retrieval effectiveness,
+response behavior, and execution overhead.
 
 ## Statistical Analysis
 
+A paired experimental design is employed because identical evaluation questions are used across all experimental groups. This design facilitates direct comparisons between experimental groups. A non-parametric paired bootstrap method is used to quantify the uncertainty in observed metric values and between-group differences.
+
+The statistical analysis script is available separately at `scripts/analyze_results.py`.
+
+| Parameter | Configuration |
+| --- | --- |
+| Resampling unit | Individual question |
+| Sampling method | Sampling with replacement |
+| Bootstrap replicates | 10,000 |
+| Random seed | 42 |
+| Confidence interval | 95% |
+| Interval estimation | Percentile method |
+
+The formal experiment consists of 100 evaluation questions. For each bootstrap replicate, 100 questions are randomly sampled with replacement. The same resampled set of questions is used across all experimental groups, preserving their paired structure. Evaluation metrics and between-group differences are then recalculated. This process is repeated 10,000 times, with the 2.5th and 97.5th percentiles of the resulting bootstrap distributions defining the lower and upper bounds of the 95% confidence intervals, respectively.
+
+It should be noted that these confidence intervals quantify uncertainty arising from question-level sampling variability without accounting for the stochasticity of LLM generation. No adjustment for multiple comparisons is applied. Therefore, the reported intervals should be interpreted as pointwise confidence intervals rather than simultaneous confidence intervals across all comparisons.
+
 # Experimental Setup
+
 ## Experimental Groups
+
+Five experimental groups are established. All groups use the same generative model and evaluation questions. G0 serves as the closed-book baseline and G4 extends G3 by enabling autonomous tool calling.
+
+| Group | Retrieval Strategy | Initial Documents | Maximum Additional Tool Calls |
+| --- | --- | --- | ---: |
+| G0 | Closed-book | 0 | 0 |
+| G1 | BM25 | 10 | 0 |
+| G2 | Dense | 10 | 0 |
+| G3 | Hybrid | 10 | 0 |
+| G4 | Agentic | 10 | 3 |
+
+```{mermaid}
+flowchart TD
+    Q["100 Identical Evaluation Questions"]
+
+    subgraph Groups["Experimental Groups — Same LLM"]
+        G0["G0<br/>Closed-book"]
+        G1["G1<br/>BM25"]
+        G2["G2<br/>Dense"]
+        G3["G3<br/>Hybrid"]
+        G4["G4<br/>Hybrid + Agentic"]
+    end
+
+    Q --> G0
+    Q --> G1
+    Q --> G2
+    Q --> G3
+    Q --> G4
+
+    G0 --> R
+    G1 --> R
+    G2 --> R
+    G3 --> R
+    G4 --> R
+
+    R["500 Structured Responses"]
+    R --> E["Evaluation Against Ground Truth"]
+    E --> S["Paired Statistical Analysis"]
+    S --> B["95% Bootstrap Confidence Intervals"]
+```
+
 ## Sampling Strategy
+
+### Diagnostic Test
+
+A single question was used to verify the functionality of database retrieval, model invocation, tool calling, and evidence citation.
+
+### Pilot Experiment
+
+Ten questions were randomly selected to validate the batch execution workflow and the evaluation script.
+
+### Formal Experiment
+
+After excluding the eleven questions used during the diagnostic and pilot stages, 100 questions were randomly selected from the remaining 7,393 eligible questions for the formal experiment.
+
+| Parameter | Configuration |
+| --- | --- |
+| Sampling method | Simple random sampling without replacement |
+| Eligible sampling population | 7,393 questions |
+| Sample size | 100 |
+| Random seed | 42 |
+| Number of groups | 5 |
+| Total evaluated responses | 500 |
+
+The formal experiment was limited to 100 questions due to time and computational budget constraints. Question identifiers were sorted before sampling, and the random seed and selected question identifiers were recorded in the experiment configuration file to ensure reproducibility of sample selection. Questions used during the development and validation stages were excluded from the formal evaluation to reduce potential bias introduced during pipeline development.
+
 ## Implementation and Configuration
+
+### Database Implementation
+
+PostgreSQL is used as the unified document database for all retrieval-based pipelines to reduce potential confounding factors introduced by different database management systems.
+
+| Component | Configuration |
+| --- | --- |
+| Database | PostgreSQL 17.12 |
+| Vector extension | pgvector 1.0.0 |
+| Document corpus | 66,635 passages |
+| Query embeddings | 7,404 vectors |
+| Embedding dimensions in database | 1,024 |
+| Dense search | Exact cosine similarity search |
+| Lexical search | SQL-based BM25 |
+
+### Generative Model
+
+| Parameter | Configuration |
+| --- | --- |
+| Model identifier | `gpt-6-luna` |
+| API | OpenAI Responses API |
+| Reasoning effort | `none` |
+| Maximum output tokens | 512 per request |
+| Temperature | Not explicitly specified |
+| Output format | Strict JSON Schema |
+| Parallel tool calls | Disabled for the agentic pipeline |
+| Maximum tool calls | 3 additional calls per question |
+| Evaluation date | December 29, 2026 |
+
+It should be noted that the temperature parameter is not explicitly specified. Model generation may exhibit stochastic behavior, and identical configurations do not necessarily guarantee identical responses across repeated experiments.
+
+### Experiment Execution
+
+Several scripts were developed to conduct the experiment and facilitate reproducibility. The implementation incorporates the following features:
+
+- All experimental groups share the same set of evaluation questions.
+- Automatic retries with exponential backoff are supported for transient network and server errors.
+- Each successfully completed question-group evaluation is immediately recorded in a JSONL file, enabling interrupted experiments to resume.
+- Original API responses, tool call records, and document identifier mappings are preserved.
+- Experiment configurations and SHA-256 fingerprints of relevant scripts and evaluation data are recorded.
+- Independent scripts are used for metric calculation, statistical analysis, and visualization.
+
+| Script | Purpose |
+| --- | --- |
+| `scripts/load_database.py` | Database initialization |
+| `scripts/setup_bm25.sql` | BM25 statistics preparation |
+| `scripts/bm25.sql` | Lexical retrieval |
+| `scripts/retrieval.sql` | Dense and hybrid retrieval |
+| `scripts/generate_agent.py` | Agentic retrieval |
+| `scripts/run_experiment.py` | Experiment execution |
+| `scripts/evaluate.py` | Metric calculation |
+| `scripts/analyze_results.py` | Statistical analysis and visualization |
+
 ## Computing Environment
 
+Three distinct computing environments were used for embedding generation, local document retrieval and statistical analysis, and remote LLM inference, respectively.
+
+### Embedding Generation Environment
+
+| Component | Configuration |
+| --- | --- |
+| OS | Ubuntu 22.04.5 LTS |
+| Architecture | x86_64 |
+| Host-reported CPU | Intel Xeon Gold 6348 @ 2.601 GHz |
+| Host-reported memory | 1,031,215 MiB |
+| GPU | NVIDIA A800 80GB PCIe |
+| GPU architecture | NVIDIA Ampere |
+| VRAM | 80 GB |
+| NVIDIA driver | 595.71.05 |
+| CUDA compatibility (reported by driver) | 13.2 |
+| Inference precision | BF16 |
+| Document embedding batch size | 64 |
+| Execution date | December 28, 2026 |
+
+### Local Experimental Environment
+
+| Component | Configuration |
+| --- | --- |
+| Computer | Apple MacBook Pro 14-inch (2025) |
+| SoC | Apple M5 |
+| Architecture | ARM64 |
+| Unified memory | 16 GB |
+| OS | macOS 27.3.1 (26C91) |
+| Container environment | OrbStack 2.3.2 (25458) |
+| Database | PostgreSQL 17.12 |
+| Vector extension | pgvector 1.0.0 |
+| Python | 3.15.3 (Clang 21.0.0) |
+| Docker | 29.10.2 |
+| Docker Compose | v5.8.1 |
+
+### Remote Generation Environment
+
+| Component | Configuration |
+| --- | --- |
+| Service provider | OpenAI |
+| Model | `gpt-6-luna` |
+| Interface | OpenAI Responses API |
+| Underlying hardware | Undisclosed |
+
+### Reproducibility
+
+The precomputed embeddings are publicly available [@ruan_hotpotqa_2026], allowing researchers to reproduce the retrieval pipeline without owning or renting high-performance GPUs or TPUs. Repeating the complete question-answering experiment requires access to the specified LLM API, whereas the statistical analysis can be reproduced independently using the recorded evaluation results and publicly available analysis scripts. Exact reproduction of the generated responses is not guaranteed due to the stochastic nature and externally managed deployment of the LLM.
+
 # Results
+
+{{< include results/formal_n100_seed42/analysis/table_results.md >}}
+
+## Answer Accuracy
+
+![Answer performance across experimental groups.](results/formal_n100_seed42/analysis/answer_performance.svg){#fig-answer-performance}
+
+Both EM and Answer F1 exhibit an increasing trend across the five experimental groups. The closed-book baseline (G0) achieved an EM of 22.0% and an Answer F1 of 33.7%. All retrieval-augmented groups achieved higher observed scores than the closed-book baseline, with G4 achieving the highest EM and Answer F1 of 44.0% and 66.4%, respectively.
+
+| Group Comparison | Difference in Answer F1 |
+| --- | ---: |
+| G1 − G0 | +13.8 pp |
+| G2 − G1 | +7.9 pp |
+| G3 − G2 | +2.9 pp |
+| G4 − G3 | +8.1 pp |
+
+Compared with hybrid retrieval, agentic retrieval achieved an observed improvement of 5.0 percentage points in EM and 8.1 percentage points in Answer F1.
+
+## Evidence Retrieval and Citation Quality
+
+![Evidence retrieval and citation performance.](results/formal_n100_seed42/analysis/evidence_performance.svg){#fig-evidence-performance}
+
+### Document Recall
+
+Hybrid retrieval achieved a higher Document Recall@10 than both BM25 and dense retrieval. Hybrid and agentic retrieval achieved identical initial document recall of 88.0%. Following additional autonomous retrieval, the Exposed Document Recall of the agentic pipeline increased to 91.5%, representing an improvement of 3.5 percentage points.
+
+### Supporting Fact F1
+
+The agentic retrieval pipeline achieved the highest Supporting Fact F1 of 68.4%, outperforming hybrid retrieval by 3.7 percentage points.
+
+### Citation Validity
+
+All returned citations across the four retrieval-augmented groups successfully referenced existing documents and valid sentence identifiers, resulting in a Citation Validity of 100%.
+
+## Operational Performance
+
+![Operational performance across experimental groups.](results/formal_n100_seed42/analysis/runtime_performance.svg){#fig-runtime-performance}
+
+### Latency
+
+An increasing trend in mean end-to-end latency is observed across the experimental groups as the retrieval mechanisms become more complex. Compared with hybrid retrieval, agentic retrieval took an additional 0.164 seconds per question on average, representing a relative increase of 9.4%.
+
+### Tool Usage
+
+| Total tool calls | Mean tool calls per question |
+| ---: | ---: |
+| 21 | 0.21 |
+
+Despite having the capability to perform autonomous retrieval, the model did not invoke additional tools for most evaluation questions. Additional tools were invoked for only 12% of the questions in the agentic retrieval group.
+
+### Abstention Rate
+
+The BM25 group exhibited the highest abstention rate of 30%, whereas the agentic retrieval group exhibited the lowest rate of 7%. Compared with hybrid retrieval, agentic retrieval reduced the observed abstention rate by 8 percentage points.
+
+## Paired Statistical Comparison
+
+{{< include results/formal_n100_seed42/analysis/table_agentic_vs_hybrid.md >}}
+
+![Paired differences between Agentic and Hybrid retrieval.](results/formal_n100_seed42/analysis/agentic_vs_hybrid.svg){#fig-agentic-comparison}
+
+The paired bootstrap analysis denotes that agentic retrieval improved Answer F1 by 8.1 percentage points and Exposed Document Recall by 3.5 percentage points relative to hybrid retrieval. The corresponding 95% confidence intervals excluded zero, providing statistical support for these improvements under the experimental conditions.
+
+Although improvements in EM and Supporting Fact F1 were also observed, their confidence intervals included zero. Similarly, the observed increase in mean latency remains statistically uncertain. These results should be interpreted in the context of the unadjusted, pointwise confidence intervals reported in this study.
+
 # Discussion
 # Limitations
 # Conclusion

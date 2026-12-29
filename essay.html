@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -121,11 +156,54 @@ window.Quarto = {
   <li><a href="#agentic-retrieval" id="toc-agentic-retrieval" class="nav-link" data-scroll-target="#agentic-retrieval"><span class="header-section-number">3.4.4</span> Agentic Retrieval</a></li>
   </ul></li>
   <li><a href="#answer-generation" id="toc-answer-generation" class="nav-link" data-scroll-target="#answer-generation"><span class="header-section-number">3.5</span> Answer Generation</a></li>
-  <li><a href="#evaluation-metrics" id="toc-evaluation-metrics" class="nav-link" data-scroll-target="#evaluation-metrics"><span class="header-section-number">3.6</span> Evaluation Metrics</a></li>
+  <li><a href="#evaluation-metrics" id="toc-evaluation-metrics" class="nav-link" data-scroll-target="#evaluation-metrics"><span class="header-section-number">3.6</span> Evaluation Metrics</a>
+  <ul class="collapse">
+  <li><a href="#answer-accuracy" id="toc-answer-accuracy" class="nav-link" data-scroll-target="#answer-accuracy"><span class="header-section-number">3.6.1</span> Answer Accuracy</a></li>
+  <li><a href="#evidence-retrieval-and-citation-quality" id="toc-evidence-retrieval-and-citation-quality" class="nav-link" data-scroll-target="#evidence-retrieval-and-citation-quality"><span class="header-section-number">3.6.2</span> Evidence Retrieval and Citation Quality</a></li>
+  <li><a href="#operational-metrics" id="toc-operational-metrics" class="nav-link" data-scroll-target="#operational-metrics"><span class="header-section-number">3.6.3</span> Operational Metrics</a></li>
+  </ul></li>
   <li><a href="#statistical-analysis" id="toc-statistical-analysis" class="nav-link" data-scroll-target="#statistical-analysis"><span class="header-section-number">3.7</span> Statistical Analysis</a></li>
   </ul></li>
-  <li><a href="#experimental-setup" id="toc-experimental-setup" class="nav-link" data-scroll-target="#experimental-setup"><span class="header-section-number">4</span> Experimental Setup</a></li>
-  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">5</span> Results</a></li>
+  <li><a href="#experimental-setup" id="toc-experimental-setup" class="nav-link" data-scroll-target="#experimental-setup"><span class="header-section-number">4</span> Experimental Setup</a>
+  <ul class="collapse">
+  <li><a href="#experimental-groups" id="toc-experimental-groups" class="nav-link" data-scroll-target="#experimental-groups"><span class="header-section-number">4.1</span> Experimental Groups</a></li>
+  <li><a href="#sampling-strategy" id="toc-sampling-strategy" class="nav-link" data-scroll-target="#sampling-strategy"><span class="header-section-number">4.2</span> Sampling Strategy</a>
+  <ul class="collapse">
+  <li><a href="#diagnostic-test" id="toc-diagnostic-test" class="nav-link" data-scroll-target="#diagnostic-test"><span class="header-section-number">4.2.1</span> Diagnostic Test</a></li>
+  <li><a href="#pilot-experiment" id="toc-pilot-experiment" class="nav-link" data-scroll-target="#pilot-experiment"><span class="header-section-number">4.2.2</span> Pilot Experiment</a></li>
+  <li><a href="#formal-experiment" id="toc-formal-experiment" class="nav-link" data-scroll-target="#formal-experiment"><span class="header-section-number">4.2.3</span> Formal Experiment</a></li>
+  </ul></li>
+  <li><a href="#implementation-and-configuration" id="toc-implementation-and-configuration" class="nav-link" data-scroll-target="#implementation-and-configuration"><span class="header-section-number">4.3</span> Implementation and Configuration</a>
+  <ul class="collapse">
+  <li><a href="#database-implementation" id="toc-database-implementation" class="nav-link" data-scroll-target="#database-implementation"><span class="header-section-number">4.3.1</span> Database Implementation</a></li>
+  <li><a href="#generative-model" id="toc-generative-model" class="nav-link" data-scroll-target="#generative-model"><span class="header-section-number">4.3.2</span> Generative Model</a></li>
+  <li><a href="#experiment-execution" id="toc-experiment-execution" class="nav-link" data-scroll-target="#experiment-execution"><span class="header-section-number">4.3.3</span> Experiment Execution</a></li>
+  </ul></li>
+  <li><a href="#computing-environment" id="toc-computing-environment" class="nav-link" data-scroll-target="#computing-environment"><span class="header-section-number">4.4</span> Computing Environment</a>
+  <ul class="collapse">
+  <li><a href="#embedding-generation-environment" id="toc-embedding-generation-environment" class="nav-link" data-scroll-target="#embedding-generation-environment"><span class="header-section-number">4.4.1</span> Embedding Generation Environment</a></li>
+  <li><a href="#local-experimental-environment" id="toc-local-experimental-environment" class="nav-link" data-scroll-target="#local-experimental-environment"><span class="header-section-number">4.4.2</span> Local Experimental Environment</a></li>
+  <li><a href="#remote-generation-environment" id="toc-remote-generation-environment" class="nav-link" data-scroll-target="#remote-generation-environment"><span class="header-section-number">4.4.3</span> Remote Generation Environment</a></li>
+  <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility"><span class="header-section-number">4.4.4</span> Reproducibility</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">5</span> Results</a>
+  <ul class="collapse">
+  <li><a href="#answer-accuracy-1" id="toc-answer-accuracy-1" class="nav-link" data-scroll-target="#answer-accuracy-1"><span class="header-section-number">5.1</span> Answer Accuracy</a></li>
+  <li><a href="#evidence-retrieval-and-citation-quality-1" id="toc-evidence-retrieval-and-citation-quality-1" class="nav-link" data-scroll-target="#evidence-retrieval-and-citation-quality-1"><span class="header-section-number">5.2</span> Evidence Retrieval and Citation Quality</a>
+  <ul class="collapse">
+  <li><a href="#document-recall" id="toc-document-recall" class="nav-link" data-scroll-target="#document-recall"><span class="header-section-number">5.2.1</span> Document Recall</a></li>
+  <li><a href="#supporting-fact-f1" id="toc-supporting-fact-f1" class="nav-link" data-scroll-target="#supporting-fact-f1"><span class="header-section-number">5.2.2</span> Supporting Fact F1</a></li>
+  <li><a href="#citation-validity" id="toc-citation-validity" class="nav-link" data-scroll-target="#citation-validity"><span class="header-section-number">5.2.3</span> Citation Validity</a></li>
+  </ul></li>
+  <li><a href="#operational-performance" id="toc-operational-performance" class="nav-link" data-scroll-target="#operational-performance"><span class="header-section-number">5.3</span> Operational Performance</a>
+  <ul class="collapse">
+  <li><a href="#latency" id="toc-latency" class="nav-link" data-scroll-target="#latency"><span class="header-section-number">5.3.1</span> Latency</a></li>
+  <li><a href="#tool-usage" id="toc-tool-usage" class="nav-link" data-scroll-target="#tool-usage"><span class="header-section-number">5.3.2</span> Tool Usage</a></li>
+  <li><a href="#abstention-rate" id="toc-abstention-rate" class="nav-link" data-scroll-target="#abstention-rate"><span class="header-section-number">5.3.3</span> Abstention Rate</a></li>
+  </ul></li>
+  <li><a href="#paired-statistical-comparison" id="toc-paired-statistical-comparison" class="nav-link" data-scroll-target="#paired-statistical-comparison"><span class="header-section-number">5.4</span> Paired Statistical Comparison</a></li>
+  </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">6</span> Discussion</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7</span> Limitations</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8</span> Conclusion</a></li>
@@ -350,6 +428,9 @@ S_{\mathrm{RRF}}(d)=
 </section>
 <section id="agentic-retrieval" class="level3" data-number="3.4.4">
 <h3 data-number="3.4.4" class="anchored" data-anchor-id="agentic-retrieval"><span class="header-section-number">3.4.4</span> Agentic Retrieval</h3>
+<p>Agentic retrieval extends the hybrid retrieval strategy by using the same initial set of retrieved documents as the hybrid retrieval pipeline. This design facilitates the evaluation of whether additional autonomous retrieval can improve question-answering performance.</p>
+<p>Two retrieval tools are implemented in this study. The <code>search</code> tool allows the LLM to construct additional search queries and retrieve relevant documents using BM25. The <code>get_document</code> tool allows the LLM to re-access previously retrieved documents with sentence-level identifiers. Together, these tools provide the agent with controlled access to the document corpus.</p>
+<p>The agent is limited to a maximum of three additional tool calls and autonomously determines whether further evidence is required. Once the tool budget is exhausted, the agent must either provide an answer or abstain without further retrieval. The agent is not provided with access to external information sources or reference annotations.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -392,19 +473,942 @@ S_{\mathrm{RRF}}(d)=
 </section>
 <section id="answer-generation" class="level2" data-number="3.5">
 <h2 data-number="3.5" class="anchored" data-anchor-id="answer-generation"><span class="header-section-number">3.5</span> Answer Generation</h2>
+<p>Controlled generation is employed in this study. The same LLM is used across all experimental groups to reduce the influence of differences between generative models. For the RAG pipelines, the system prompt instructs the model to:</p>
+<ul>
+<li>Answer questions using only the retrieved documents.</li>
+<li>Provide supporting evidence for factual statements.</li>
+<li>Abstain when the available evidence is insufficient rather than speculate.</li>
+</ul>
+<p>Structured output is used to ensure that responses follow a consistent format, facilitating automated evaluation of both generated answers and supporting citations.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"status"</span><span class="fu">:</span> <span class="st">"answered"</span><span class="fu">,</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"answer"</span><span class="fu">:</span> <span class="st">"yes"</span><span class="fu">,</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"citations"</span><span class="fu">:</span> <span class="ot">[</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"document"</span><span class="fu">:</span> <span class="st">"D1"</span><span class="fu">,</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"sentence_id"</span><span class="fu">:</span> <span class="dv">0</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"document"</span><span class="fu">:</span> <span class="st">"D4"</span><span class="fu">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">"sentence_id"</span><span class="fu">:</span> <span class="dv">0</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>status</code></td>
+<td>Answered or abstained</td>
+</tr>
+<tr class="even">
+<td><code>answer</code></td>
+<td>Generated answer</td>
+</tr>
+<tr class="odd">
+<td><code>citations</code></td>
+<td>Supporting document and sentence identifiers</td>
+</tr>
+</tbody>
+</table>
+<p>A closed-book baseline is also established, in which the model answers questions using its parametric knowledge without access to external documents or retrieval tools. This baseline enables comparisons between retrieval-augmented generation and generation without retrieval.</p>
 </section>
 <section id="evaluation-metrics" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="evaluation-metrics"><span class="header-section-number">3.6</span> Evaluation Metrics</h2>
+<section id="answer-accuracy" class="level3" data-number="3.6.1">
+<h3 data-number="3.6.1" class="anchored" data-anchor-id="answer-accuracy"><span class="header-section-number">3.6.1</span> Answer Accuracy</h3>
+<p>Two metrics are used to evaluate the quality of the generated answers: Exact Match (EM) and token-level F1.</p>
+<p>Exact Match determines whether the generated answer is identical to the reference answer after normalization. Normalization includes lowercasing, removing ASCII punctuation and English articles, and standardizing whitespace.</p>
+<p><span class="math display">\[
+\mathrm{EM} =
+\begin{cases}
+1, &amp; \operatorname{norm}(\hat{a}) = \operatorname{norm}(a) \\
+0, &amp; \text{otherwise}
+\end{cases}
+\]</span></p>
+<p>where <span class="math inline">\(\hat{a}\)</span> denotes the generated answer and <span class="math inline">\(a\)</span> denotes the reference answer.</p>
+<p>Unlike Exact Match, token-level F1 accounts for partial overlap between the generated answer and the reference answer.</p>
+<p><span class="math display">\[
+P = \frac{m}{n_p}, \qquad
+R = \frac{m}{n_r}
+\]</span></p>
+<p><span class="math display">\[
+F_1 = \frac{2PR}{P+R}
+\]</span></p>
+<p>where <span class="math inline">\(m\)</span> denotes the number of overlapping tokens, <span class="math inline">\(n_p\)</span> denotes the number of predicted tokens, and <span class="math inline">\(n_r\)</span> denotes the number of reference tokens. Token overlap is counted with multiplicity.</p>
+<p>F1 is set to zero when there is no token overlap. Mismatched normalized answers involving “yes”, “no”, or “noanswer” also receive an F1 score of zero. Abstentions are treated as empty predictions for answer scoring.</p>
+<p>Both EM and F1 are averaged across all evaluation questions.</p>
+</section>
+<section id="evidence-retrieval-and-citation-quality" class="level3" data-number="3.6.2">
+<h3 data-number="3.6.2" class="anchored" data-anchor-id="evidence-retrieval-and-citation-quality"><span class="header-section-number">3.6.2</span> Evidence Retrieval and Citation Quality</h3>
+<p>Document-level recall is used to assess whether the retrieval pipeline retrieves the documents containing the reference supporting facts.</p>
+<p><span class="math display">\[
+R_{\mathrm{doc}} =
+\frac{|D_{\mathrm{retrieved}} \cap D_{\mathrm{gold}}|}
+{|D_{\mathrm{gold}}|}
+\]</span></p>
+<p>where <span class="math inline">\(D_{\mathrm{retrieved}}\)</span> denotes the set of retrieved document identifiers and <span class="math inline">\(D_{\mathrm{gold}}\)</span> denotes the set of document identifiers associated with the reference supporting facts.</p>
+<p>Two forms of document recall are evaluated: Document Recall@10, which considers the initial ten retrieved documents, and Exposed Document Recall, which considers all unique documents provided to the model, including those obtained through additional retrieval.</p>
+<p>Supporting Fact F1 is used to evaluate citation quality at the sentence level. Each supporting fact is represented by a pair consisting of a document identifier and a sentence identifier.</p>
+<p><span class="math display">\[
+P_s = \frac{|S_{\mathrm{pred}} \cap S_{\mathrm{gold}}|}
+{|S_{\mathrm{pred}}|}
+\]</span></p>
+<p><span class="math display">\[
+R_s = \frac{|S_{\mathrm{pred}} \cap S_{\mathrm{gold}}|}
+{|S_{\mathrm{gold}}|}
+\]</span></p>
+<p><span class="math display">\[
+F_{1,s} = \frac{2P_sR_s}{P_s+R_s}
+\]</span></p>
+<p>where <span class="math inline">\(S_{\mathrm{pred}}\)</span> and <span class="math inline">\(S_{\mathrm{gold}}\)</span> denote the sets of predicted and reference supporting facts, respectively. Duplicate citations are removed when constructing these sets. Scores are set to zero when the relevant denominator is zero.</p>
+<p>Citation Validity measures the proportion of returned citations that reference existing documents and valid sentence identifiers.</p>
+<p><span class="math display">\[
+\mathrm{CV} =
+\frac{\sum_{i=1}^{N} V_i}
+{\sum_{i=1}^{N} C_i}
+\]</span></p>
+<p>where <span class="math inline">\(V_i\)</span> and <span class="math inline">\(C_i\)</span> denote the number of valid citations and the total number of returned citations for question <span class="math inline">\(i\)</span>, respectively.</p>
+<p>Document recall and Supporting Fact F1 are averaged across evaluation questions, whereas Citation Validity is aggregated across all returned citations.</p>
+<p>Citation Validity does not establish whether the referenced evidence actually supports the generated answer. Supporting Fact F1 measures agreement with the reference annotations rather than exhaustive factual grounding.</p>
+<p>These evidence-related metrics are not applicable to the closed-book baseline.</p>
+</section>
+<section id="operational-metrics" class="level3" data-number="3.6.3">
+<h3 data-number="3.6.3" class="anchored" data-anchor-id="operational-metrics"><span class="header-section-number">3.6.3</span> Operational Metrics</h3>
+<p>In addition to answer accuracy and evidence retrieval quality, three operational metrics are used to evaluate the behavior and overhead of each pipeline.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Abstention Rate</td>
+<td>Proportion of questions for which the model abstains from answering.</td>
+</tr>
+<tr class="even">
+<td>Mean Latency</td>
+<td>Average end-to-end execution time per question, including retrieval, generation, additional tool calls, and any retry overhead.</td>
+</tr>
+<tr class="odd">
+<td>Mean Tool Calls</td>
+<td>Average number of additional retrieval tool calls per question.</td>
+</tr>
+</tbody>
+</table>
+<p>These metrics complement the accuracy-related metrics by characterizing the trade-off between retrieval effectiveness, response behavior, and execution overhead.</p>
+</section>
 </section>
 <section id="statistical-analysis" class="level2" data-number="3.7">
 <h2 data-number="3.7" class="anchored" data-anchor-id="statistical-analysis"><span class="header-section-number">3.7</span> Statistical Analysis</h2>
+<p>A paired experimental design is employed because identical evaluation questions are used across all experimental groups. This design facilitates direct comparisons between experimental groups. A non-parametric paired bootstrap method is used to quantify the uncertainty in observed metric values and between-group differences.</p>
+<p>The statistical analysis script is available separately at <code>scripts/analyze_results.py</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Resampling unit</td>
+<td>Individual question</td>
+</tr>
+<tr class="even">
+<td>Sampling method</td>
+<td>Sampling with replacement</td>
+</tr>
+<tr class="odd">
+<td>Bootstrap replicates</td>
+<td>10,000</td>
+</tr>
+<tr class="even">
+<td>Random seed</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>Confidence interval</td>
+<td>95%</td>
+</tr>
+<tr class="even">
+<td>Interval estimation</td>
+<td>Percentile method</td>
+</tr>
+</tbody>
+</table>
+<p>The formal experiment consists of 100 evaluation questions. For each bootstrap replicate, 100 questions are randomly sampled with replacement. The same resampled set of questions is used across all experimental groups, preserving their paired structure. Evaluation metrics and between-group differences are then recalculated. This process is repeated 10,000 times, with the 2.5th and 97.5th percentiles of the resulting bootstrap distributions defining the lower and upper bounds of the 95% confidence intervals, respectively.</p>
+<p>It should be noted that these confidence intervals quantify uncertainty arising from question-level sampling variability without accounting for the stochasticity of LLM generation. No adjustment for multiple comparisons is applied. Therefore, the reported intervals should be interpreted as pointwise confidence intervals rather than simultaneous confidence intervals across all comparisons.</p>
 </section>
 </section>
 <section id="experimental-setup" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Experimental Setup</h1>
+<section id="experimental-groups" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="experimental-groups"><span class="header-section-number">4.1</span> Experimental Groups</h2>
+<p>Five experimental groups are established. All groups use the same generative model and evaluation questions. G0 serves as the closed-book baseline and G4 extends G3 by enabling autonomous tool calling.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Retrieval Strategy</th>
+<th>Initial Documents</th>
+<th style="text-align: right;">Maximum Additional Tool Calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G0</td>
+<td>Closed-book</td>
+<td>0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>G1</td>
+<td>BM25</td>
+<td>10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>G2</td>
+<td>Dense</td>
+<td>10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td>G3</td>
+<td>Hybrid</td>
+<td>10</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td>G4</td>
+<td>Agentic</td>
+<td>10</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    Q["100 Identical Evaluation Questions"]
+
+    subgraph Groups["Experimental Groups — Same LLM"]
+        G0["G0&lt;br/&gt;Closed-book"]
+        G1["G1&lt;br/&gt;BM25"]
+        G2["G2&lt;br/&gt;Dense"]
+        G3["G3&lt;br/&gt;Hybrid"]
+        G4["G4&lt;br/&gt;Hybrid + Agentic"]
+    end
+
+    Q --&gt; G0
+    Q --&gt; G1
+    Q --&gt; G2
+    Q --&gt; G3
+    Q --&gt; G4
+
+    G0 --&gt; R
+    G1 --&gt; R
+    G2 --&gt; R
+    G3 --&gt; R
+    G4 --&gt; R
+
+    R["500 Structured Responses"]
+    R --&gt; E["Evaluation Against Ground Truth"]
+    E --&gt; S["Paired Statistical Analysis"]
+    S --&gt; B["95% Bootstrap Confidence Intervals"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="sampling-strategy" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="sampling-strategy"><span class="header-section-number">4.2</span> Sampling Strategy</h2>
+<section id="diagnostic-test" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="diagnostic-test"><span class="header-section-number">4.2.1</span> Diagnostic Test</h3>
+<p>A single question was used to verify the functionality of database retrieval, model invocation, tool calling, and evidence citation.</p>
+</section>
+<section id="pilot-experiment" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="pilot-experiment"><span class="header-section-number">4.2.2</span> Pilot Experiment</h3>
+<p>Ten questions were randomly selected to validate the batch execution workflow and the evaluation script.</p>
+</section>
+<section id="formal-experiment" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="formal-experiment"><span class="header-section-number">4.2.3</span> Formal Experiment</h3>
+<p>After excluding the eleven questions used during the diagnostic and pilot stages, 100 questions were randomly selected from the remaining 7,393 eligible questions for the formal experiment.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sampling method</td>
+<td>Simple random sampling without replacement</td>
+</tr>
+<tr class="even">
+<td>Eligible sampling population</td>
+<td>7,393 questions</td>
+</tr>
+<tr class="odd">
+<td>Sample size</td>
+<td>100</td>
+</tr>
+<tr class="even">
+<td>Random seed</td>
+<td>42</td>
+</tr>
+<tr class="odd">
+<td>Number of groups</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Total evaluated responses</td>
+<td>500</td>
+</tr>
+</tbody>
+</table>
+<p>The formal experiment was limited to 100 questions due to time and computational budget constraints. Question identifiers were sorted before sampling, and the random seed and selected question identifiers were recorded in the experiment configuration file to ensure reproducibility of sample selection. Questions used during the development and validation stages were excluded from the formal evaluation to reduce potential bias introduced during pipeline development.</p>
+</section>
+</section>
+<section id="implementation-and-configuration" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="implementation-and-configuration"><span class="header-section-number">4.3</span> Implementation and Configuration</h2>
+<section id="database-implementation" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="database-implementation"><span class="header-section-number">4.3.1</span> Database Implementation</h3>
+<p>PostgreSQL is used as the unified document database for all retrieval-based pipelines to reduce potential confounding factors introduced by different database management systems.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Database</td>
+<td>PostgreSQL 17.12</td>
+</tr>
+<tr class="even">
+<td>Vector extension</td>
+<td>pgvector 1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Document corpus</td>
+<td>66,635 passages</td>
+</tr>
+<tr class="even">
+<td>Query embeddings</td>
+<td>7,404 vectors</td>
+</tr>
+<tr class="odd">
+<td>Embedding dimensions in database</td>
+<td>1,024</td>
+</tr>
+<tr class="even">
+<td>Dense search</td>
+<td>Exact cosine similarity search</td>
+</tr>
+<tr class="odd">
+<td>Lexical search</td>
+<td>SQL-based BM25</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="generative-model" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="generative-model"><span class="header-section-number">4.3.2</span> Generative Model</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model identifier</td>
+<td><code>gpt-6-luna</code></td>
+</tr>
+<tr class="even">
+<td>API</td>
+<td>OpenAI Responses API</td>
+</tr>
+<tr class="odd">
+<td>Reasoning effort</td>
+<td><code>none</code></td>
+</tr>
+<tr class="even">
+<td>Maximum output tokens</td>
+<td>512 per request</td>
+</tr>
+<tr class="odd">
+<td>Temperature</td>
+<td>Not explicitly specified</td>
+</tr>
+<tr class="even">
+<td>Output format</td>
+<td>Strict JSON Schema</td>
+</tr>
+<tr class="odd">
+<td>Parallel tool calls</td>
+<td>Disabled for the agentic pipeline</td>
+</tr>
+<tr class="even">
+<td>Maximum tool calls</td>
+<td>3 additional calls per question</td>
+</tr>
+<tr class="odd">
+<td>Evaluation date</td>
+<td>December 29, 2026</td>
+</tr>
+</tbody>
+</table>
+<p>It should be noted that the temperature parameter is not explicitly specified. Model generation may exhibit stochastic behavior, and identical configurations do not necessarily guarantee identical responses across repeated experiments.</p>
+</section>
+<section id="experiment-execution" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="experiment-execution"><span class="header-section-number">4.3.3</span> Experiment Execution</h3>
+<p>Several scripts were developed to conduct the experiment and facilitate reproducibility. The implementation incorporates the following features:</p>
+<ul>
+<li>All experimental groups share the same set of evaluation questions.</li>
+<li>Automatic retries with exponential backoff are supported for transient network and server errors.</li>
+<li>Each successfully completed question-group evaluation is immediately recorded in a JSONL file, enabling interrupted experiments to resume.</li>
+<li>Original API responses, tool call records, and document identifier mappings are preserved.</li>
+<li>Experiment configurations and SHA-256 fingerprints of relevant scripts and evaluation data are recorded.</li>
+<li>Independent scripts are used for metric calculation, statistical analysis, and visualization.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>scripts/load_database.py</code></td>
+<td>Database initialization</td>
+</tr>
+<tr class="even">
+<td><code>scripts/setup_bm25.sql</code></td>
+<td>BM25 statistics preparation</td>
+</tr>
+<tr class="odd">
+<td><code>scripts/bm25.sql</code></td>
+<td>Lexical retrieval</td>
+</tr>
+<tr class="even">
+<td><code>scripts/retrieval.sql</code></td>
+<td>Dense and hybrid retrieval</td>
+</tr>
+<tr class="odd">
+<td><code>scripts/generate_agent.py</code></td>
+<td>Agentic retrieval</td>
+</tr>
+<tr class="even">
+<td><code>scripts/run_experiment.py</code></td>
+<td>Experiment execution</td>
+</tr>
+<tr class="odd">
+<td><code>scripts/evaluate.py</code></td>
+<td>Metric calculation</td>
+</tr>
+<tr class="even">
+<td><code>scripts/analyze_results.py</code></td>
+<td>Statistical analysis and visualization</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="computing-environment" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="computing-environment"><span class="header-section-number">4.4</span> Computing Environment</h2>
+<p>Three distinct computing environments were used for embedding generation, local document retrieval and statistical analysis, and remote LLM inference, respectively.</p>
+<section id="embedding-generation-environment" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="embedding-generation-environment"><span class="header-section-number">4.4.1</span> Embedding Generation Environment</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OS</td>
+<td>Ubuntu 22.04.5 LTS</td>
+</tr>
+<tr class="even">
+<td>Architecture</td>
+<td>x86_64</td>
+</tr>
+<tr class="odd">
+<td>Host-reported CPU</td>
+<td>Intel Xeon Gold 6348 @ 2.601 GHz</td>
+</tr>
+<tr class="even">
+<td>Host-reported memory</td>
+<td>1,031,215 MiB</td>
+</tr>
+<tr class="odd">
+<td>GPU</td>
+<td>NVIDIA A800 80GB PCIe</td>
+</tr>
+<tr class="even">
+<td>GPU architecture</td>
+<td>NVIDIA Ampere</td>
+</tr>
+<tr class="odd">
+<td>VRAM</td>
+<td>80 GB</td>
+</tr>
+<tr class="even">
+<td>NVIDIA driver</td>
+<td>595.71.05</td>
+</tr>
+<tr class="odd">
+<td>CUDA compatibility (reported by driver)</td>
+<td>13.2</td>
+</tr>
+<tr class="even">
+<td>Inference precision</td>
+<td>BF16</td>
+</tr>
+<tr class="odd">
+<td>Document embedding batch size</td>
+<td>64</td>
+</tr>
+<tr class="even">
+<td>Execution date</td>
+<td>December 28, 2026</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="local-experimental-environment" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="local-experimental-environment"><span class="header-section-number">4.4.2</span> Local Experimental Environment</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Computer</td>
+<td>Apple MacBook Pro 14-inch (2025)</td>
+</tr>
+<tr class="even">
+<td>SoC</td>
+<td>Apple M5</td>
+</tr>
+<tr class="odd">
+<td>Architecture</td>
+<td>ARM64</td>
+</tr>
+<tr class="even">
+<td>Unified memory</td>
+<td>16 GB</td>
+</tr>
+<tr class="odd">
+<td>OS</td>
+<td>macOS 27.3.1 (26C91)</td>
+</tr>
+<tr class="even">
+<td>Container environment</td>
+<td>OrbStack 2.3.2 (25458)</td>
+</tr>
+<tr class="odd">
+<td>Database</td>
+<td>PostgreSQL 17.12</td>
+</tr>
+<tr class="even">
+<td>Vector extension</td>
+<td>pgvector 1.0.0</td>
+</tr>
+<tr class="odd">
+<td>Python</td>
+<td>3.15.3 (Clang 21.0.0)</td>
+</tr>
+<tr class="even">
+<td>Docker</td>
+<td>29.10.2</td>
+</tr>
+<tr class="odd">
+<td>Docker Compose</td>
+<td>v5.8.1</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="remote-generation-environment" class="level3" data-number="4.4.3">
+<h3 data-number="4.4.3" class="anchored" data-anchor-id="remote-generation-environment"><span class="header-section-number">4.4.3</span> Remote Generation Environment</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Service provider</td>
+<td>OpenAI</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td><code>gpt-6-luna</code></td>
+</tr>
+<tr class="odd">
+<td>Interface</td>
+<td>OpenAI Responses API</td>
+</tr>
+<tr class="even">
+<td>Underlying hardware</td>
+<td>Undisclosed</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reproducibility" class="level3" data-number="4.4.4">
+<h3 data-number="4.4.4" class="anchored" data-anchor-id="reproducibility"><span class="header-section-number">4.4.4</span> Reproducibility</h3>
+<p>The precomputed embeddings are publicly available <span class="citation" data-cites="ruan_hotpotqa_2026">(<a href="#ref-ruan_hotpotqa_2026" role="doc-biblioref">Ruan, 2026</a>)</span>, allowing researchers to reproduce the retrieval pipeline without owning or renting high-performance GPUs or TPUs. Repeating the complete question-answering experiment requires access to the specified LLM API, whereas the statistical analysis can be reproduced independently using the recorded evaluation results and publicly available analysis scripts. Exact reproduction of the generated responses is not guaranteed due to the stochastic nature and externally managed deployment of the LLM.</p>
+</section>
+</section>
 </section>
 <section id="results" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Results</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th>Unit</th>
+<th style="text-align: right;">Closed-book</th>
+<th style="text-align: right;">BM25</th>
+<th style="text-align: right;">Dense</th>
+<th style="text-align: right;">Hybrid</th>
+<th style="text-align: right;">Agentic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exact match</td>
+<td>%</td>
+<td style="text-align: right;">22.0 [14.0, 30.0]</td>
+<td style="text-align: right;">29.0 [21.0, 38.0]</td>
+<td style="text-align: right;">35.0 [26.0, 45.0]</td>
+<td style="text-align: right;">39.0 [30.0, 49.0]</td>
+<td style="text-align: right;">44.0 [34.0, 54.0]</td>
+</tr>
+<tr class="even">
+<td>Answer F1</td>
+<td>%</td>
+<td style="text-align: right;">33.7 [25.7, 42.1]</td>
+<td style="text-align: right;">47.5 [39.2, 55.9]</td>
+<td style="text-align: right;">55.4 [47.4, 63.5]</td>
+<td style="text-align: right;">58.3 [50.3, 66.4]</td>
+<td style="text-align: right;">66.4 [59.0, 73.6]</td>
+</tr>
+<tr class="odd">
+<td>Document recall@10</td>
+<td>%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">78.5 [73.0, 83.5]</td>
+<td style="text-align: right;">85.0 [80.0, 90.0]</td>
+<td style="text-align: right;">88.0 [83.0, 92.5]</td>
+<td style="text-align: right;">88.0 [83.0, 92.5]</td>
+</tr>
+<tr class="even">
+<td>Exposed document recall</td>
+<td>%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">78.5 [73.0, 83.5]</td>
+<td style="text-align: right;">85.0 [80.0, 90.0]</td>
+<td style="text-align: right;">88.0 [83.0, 92.5]</td>
+<td style="text-align: right;">91.5 [87.0, 95.5]</td>
+</tr>
+<tr class="odd">
+<td>Supporting fact F1</td>
+<td>%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">56.5 [49.0, 63.8]</td>
+<td style="text-align: right;">61.3 [53.9, 68.3]</td>
+<td style="text-align: right;">64.7 [57.2, 71.9]</td>
+<td style="text-align: right;">68.4 [61.9, 74.5]</td>
+</tr>
+<tr class="even">
+<td>Citation validity (micro)</td>
+<td>%</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">100.0 [100.0, 100.0]</td>
+<td style="text-align: right;">100.0 [100.0, 100.0]</td>
+<td style="text-align: right;">100.0 [100.0, 100.0]</td>
+<td style="text-align: right;">100.0 [100.0, 100.0]</td>
+</tr>
+<tr class="odd">
+<td>Abstention rate</td>
+<td>%</td>
+<td style="text-align: right;">19.0 [12.0, 27.0]</td>
+<td style="text-align: right;">30.0 [21.0, 39.0]</td>
+<td style="text-align: right;">17.0 [10.0, 25.0]</td>
+<td style="text-align: right;">15.0 [8.0, 22.0]</td>
+<td style="text-align: right;">7.0 [2.0, 12.0]</td>
+</tr>
+<tr class="even">
+<td>Mean end-to-end latency</td>
+<td>s</td>
+<td style="text-align: right;">1.275 [1.132, 1.438]</td>
+<td style="text-align: right;">1.470 [1.312, 1.676]</td>
+<td style="text-align: right;">1.519 [1.410, 1.636]</td>
+<td style="text-align: right;">1.742 [1.501, 2.066]</td>
+<td style="text-align: right;">1.906 [1.703, 2.136]</td>
+</tr>
+<tr class="odd">
+<td>Mean tool calls</td>
+<td>calls/question</td>
+<td style="text-align: right;">0.000 [0.000, 0.000]</td>
+<td style="text-align: right;">0.000 [0.000, 0.000]</td>
+<td style="text-align: right;">0.000 [0.000, 0.000]</td>
+<td style="text-align: right;">0.000 [0.000, 0.000]</td>
+<td style="text-align: right;">0.210 [0.090, 0.350]</td>
+</tr>
+</tbody>
+</table>
+<p>Values are point estimates [95% percentile bootstrap CI]. Citation validity is a micro-average over emitted citations; it is not semantic faithfulness. A degenerate [100%, 100%] bootstrap interval reflects no observed invalid citations, not certainty about the population. Latency is the recorded end-to-end duration, including any retry overhead present in scores.json.</p>
+<section id="answer-accuracy-1" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="answer-accuracy-1"><span class="header-section-number">5.1</span> Answer Accuracy</h2>
+<div id="fig-answer-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-answer-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="results/formal_n100_seed42/analysis/answer_performance.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-answer-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Answer performance across experimental groups.
+</figcaption>
+</figure>
+</div>
+<p>Both EM and Answer F1 exhibit an increasing trend across the five experimental groups. The closed-book baseline (G0) achieved an EM of 22.0% and an Answer F1 of 33.7%. All retrieval-augmented groups achieved higher observed scores than the closed-book baseline, with G4 achieving the highest EM and Answer F1 of 44.0% and 66.4%, respectively.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Group Comparison</th>
+<th style="text-align: right;">Difference in Answer F1</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G1 − G0</td>
+<td style="text-align: right;">+13.8 pp</td>
+</tr>
+<tr class="even">
+<td>G2 − G1</td>
+<td style="text-align: right;">+7.9 pp</td>
+</tr>
+<tr class="odd">
+<td>G3 − G2</td>
+<td style="text-align: right;">+2.9 pp</td>
+</tr>
+<tr class="even">
+<td>G4 − G3</td>
+<td style="text-align: right;">+8.1 pp</td>
+</tr>
+</tbody>
+</table>
+<p>Compared with hybrid retrieval, agentic retrieval achieved an observed improvement of 5.0 percentage points in EM and 8.1 percentage points in Answer F1.</p>
+</section>
+<section id="evidence-retrieval-and-citation-quality-1" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="evidence-retrieval-and-citation-quality-1"><span class="header-section-number">5.2</span> Evidence Retrieval and Citation Quality</h2>
+<div id="fig-evidence-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-evidence-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="results/formal_n100_seed42/analysis/evidence_performance.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-evidence-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Evidence retrieval and citation performance.
+</figcaption>
+</figure>
+</div>
+<section id="document-recall" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="document-recall"><span class="header-section-number">5.2.1</span> Document Recall</h3>
+<p>Hybrid retrieval achieved a higher Document Recall@10 than both BM25 and dense retrieval. Hybrid and agentic retrieval achieved identical initial document recall of 88.0%. Following additional autonomous retrieval, the Exposed Document Recall of the agentic pipeline increased to 91.5%, representing an improvement of 3.5 percentage points.</p>
+</section>
+<section id="supporting-fact-f1" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="supporting-fact-f1"><span class="header-section-number">5.2.2</span> Supporting Fact F1</h3>
+<p>The agentic retrieval pipeline achieved the highest Supporting Fact F1 of 68.4%, outperforming hybrid retrieval by 3.7 percentage points.</p>
+</section>
+<section id="citation-validity" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="citation-validity"><span class="header-section-number">5.2.3</span> Citation Validity</h3>
+<p>All returned citations across the four retrieval-augmented groups successfully referenced existing documents and valid sentence identifiers, resulting in a Citation Validity of 100%.</p>
+</section>
+</section>
+<section id="operational-performance" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="operational-performance"><span class="header-section-number">5.3</span> Operational Performance</h2>
+<div id="fig-runtime-performance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-runtime-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="results/formal_n100_seed42/analysis/runtime_performance.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-runtime-performance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Operational performance across experimental groups.
+</figcaption>
+</figure>
+</div>
+<section id="latency" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="latency"><span class="header-section-number">5.3.1</span> Latency</h3>
+<p>An increasing trend in mean end-to-end latency is observed across the experimental groups as the retrieval mechanisms become more complex. Compared with hybrid retrieval, agentic retrieval took an additional 0.164 seconds per question on average, representing a relative increase of 9.4%.</p>
+</section>
+<section id="tool-usage" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="tool-usage"><span class="header-section-number">5.3.2</span> Tool Usage</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Total tool calls</th>
+<th style="text-align: right;">Mean tool calls per question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0.21</td>
+</tr>
+</tbody>
+</table>
+<p>Despite having the capability to perform autonomous retrieval, the model did not invoke additional tools for most evaluation questions. Additional tools were invoked for only 12% of the questions in the agentic retrieval group.</p>
+</section>
+<section id="abstention-rate" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="abstention-rate"><span class="header-section-number">5.3.3</span> Abstention Rate</h3>
+<p>The BM25 group exhibited the highest abstention rate of 30%, whereas the agentic retrieval group exhibited the lowest rate of 7%. Compared with hybrid retrieval, agentic retrieval reduced the observed abstention rate by 8 percentage points.</p>
+</section>
+</section>
+<section id="paired-statistical-comparison" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="paired-statistical-comparison"><span class="header-section-number">5.4</span> Paired Statistical Comparison</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Agentic − Hybrid</th>
+<th style="text-align: right;">95% CI</th>
+<th>Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Exact match</td>
+<td style="text-align: right;">+5.0</td>
+<td style="text-align: right;">[-2.0, +12.0]</td>
+<td>pp</td>
+</tr>
+<tr class="even">
+<td>Answer F1</td>
+<td style="text-align: right;">+8.1</td>
+<td style="text-align: right;">[+2.6, +14.2]</td>
+<td>pp</td>
+</tr>
+<tr class="odd">
+<td>Document recall@10</td>
+<td style="text-align: right;">+0.0</td>
+<td style="text-align: right;">[+0.0, +0.0]</td>
+<td>pp</td>
+</tr>
+<tr class="even">
+<td>Exposed document recall</td>
+<td style="text-align: right;">+3.5</td>
+<td style="text-align: right;">[+1.0, +6.0]</td>
+<td>pp</td>
+</tr>
+<tr class="odd">
+<td>Supporting fact precision</td>
+<td style="text-align: right;">+7.2</td>
+<td style="text-align: right;">[+1.3, +13.5]</td>
+<td>pp</td>
+</tr>
+<tr class="even">
+<td>Supporting fact recall</td>
+<td style="text-align: right;">+2.5</td>
+<td style="text-align: right;">[-2.6, +8.0]</td>
+<td>pp</td>
+</tr>
+<tr class="odd">
+<td>Supporting fact F1</td>
+<td style="text-align: right;">+3.7</td>
+<td style="text-align: right;">[-1.5, +9.5]</td>
+<td>pp</td>
+</tr>
+<tr class="even">
+<td>Citation validity (micro)</td>
+<td style="text-align: right;">+0.0</td>
+<td style="text-align: right;">[+0.0, +0.0]</td>
+<td>pp</td>
+</tr>
+<tr class="odd">
+<td>Abstention rate</td>
+<td style="text-align: right;">-8.0</td>
+<td style="text-align: right;">[-14.0, -2.0]</td>
+<td>pp</td>
+</tr>
+<tr class="even">
+<td>Mean end-to-end latency</td>
+<td style="text-align: right;">+0.164</td>
+<td style="text-align: right;">[-0.198, +0.493]</td>
+<td>s</td>
+</tr>
+<tr class="odd">
+<td>Mean tool calls</td>
+<td style="text-align: right;">+0.210</td>
+<td style="text-align: right;">[+0.090, +0.350]</td>
+<td>calls/question</td>
+</tr>
+</tbody>
+</table>
+<p>Paired differences use the same resampled questions in both groups. Intervals are unadjusted, pointwise estimates; multiple comparisons are exploratory. These intervals quantify question-sampling variability, not repeated-run or model-version variability.</p>
+<div id="fig-agentic-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-agentic-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="results/formal_n100_seed42/analysis/agentic_vs_hybrid.svg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agentic-comparison-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Paired differences between Agentic and Hybrid retrieval.
+</figcaption>
+</figure>
+</div>
+</section>
 </section>
 <section id="discussion" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Discussion</h1>
