@@ -204,7 +204,11 @@ window.Quarto = {
   </ul></li>
   <li><a href="#paired-statistical-comparison" id="toc-paired-statistical-comparison" class="nav-link" data-scroll-target="#paired-statistical-comparison"><span class="header-section-number">5.4</span> Paired Statistical Comparison</a></li>
   </ul></li>
-  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">6</span> Discussion</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">6</span> Discussion</a>
+  <ul class="collapse">
+  <li><a href="#effectiveness-of-retrieval-augmentation" id="toc-effectiveness-of-retrieval-augmentation" class="nav-link" data-scroll-target="#effectiveness-of-retrieval-augmentation"><span class="header-section-number">6.1</span> Effectiveness of Retrieval Augmentation</a></li>
+  <li><a href="#effectiveness-of-agentic-retrieval" id="toc-effectiveness-of-agentic-retrieval" class="nav-link" data-scroll-target="#effectiveness-of-agentic-retrieval"><span class="header-section-number">6.2</span> Effectiveness of Agentic Retrieval</a></li>
+  </ul></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">7</span> Limitations</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">8</span> Conclusion</a></li>
   </ul>
@@ -1408,10 +1412,21 @@ Figure&nbsp;4: Paired differences between Agentic and Hybrid retrieval.
 </figcaption>
 </figure>
 </div>
+<p>The paired bootstrap analysis denotes that agentic retrieval improved Answer F1 by 8.1 percentage points and Exposed Document Recall by 3.5 percentage points relative to hybrid retrieval. The corresponding 95% confidence intervals excluded zero, providing statistical support for these improvements under the experimental conditions.</p>
+<p>Although improvements in EM and Supporting Fact F1 were also observed, their confidence intervals included zero. Similarly, the observed increase in mean latency remains statistically uncertain. These results should be interpreted in the context of the unadjusted, pointwise confidence intervals reported in this study.</p>
 </section>
 </section>
 <section id="discussion" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Discussion</h1>
+<section id="effectiveness-of-retrieval-augmentation" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="effectiveness-of-retrieval-augmentation"><span class="header-section-number">6.1</span> Effectiveness of Retrieval Augmentation</h2>
+<p>It is not hard to notice that all retrieval-augmenation groups have a higher score than closed-book group. This may be due to the fact that relying solely on LLMs’ parametric knowledge does not guarantee reliability when answering knowledge-intensive questions. External documents offers the model with extra evidence which allows the model to answer with solid foundations.</p>
+<p>However, the pairing mechanism of Dense and BM25 is not exactly the same. Hybrid may have utilized the complementarity of both.</p>
+</section>
+<section id="effectiveness-of-agentic-retrieval" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="effectiveness-of-agentic-retrieval"><span class="header-section-number">6.2</span> Effectiveness of Agentic Retrieval</h2>
+<p>Our results indicated that Agentic has obvious advantages in Answer F1 and Exposed Document Recall. Among the 100 test questions, the model only performed additional tool calls</p>
+</section>
 </section>
 <section id="limitations" class="level1" data-number="7">
 <h1 data-number="7"><span class="header-section-number">7</span> Limitations</h1>

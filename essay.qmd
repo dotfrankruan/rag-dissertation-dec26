@@ -642,5 +642,29 @@ The paired bootstrap analysis denotes that agentic retrieval improved Answer F1 
 Although improvements in EM and Supporting Fact F1 were also observed, their confidence intervals included zero. Similarly, the observed increase in mean latency remains statistically uncertain. These results should be interpreted in the context of the unadjusted, pointwise confidence intervals reported in this study.
 
 # Discussion
+
+## Effectiveness of Retrieval Augmentation
+
+It is not hard to notice that all retrieval-augmenation groups have a higher score than closed-book group. This may be due to the fact that relying solely on LLMs' parametric knowledge does not guarantee reliability when answering knowledge-intensive questions. External documents offers the model with extra evidence which allows the model to answer with solid foundations. 
+
+However, the pairing mechanism of Dense and BM25 is not exactly the same. Hybrid may have utilized the complementarity of both. 
+
+## Effectiveness of Agentic Retrieval 
+
+Our results indicated that Agentic has obvious advantages in Answer F1 and Exposed Document Recall. Among the 100 test questions, the model only performed additional tool calls on 12 questions.
+
+Therefore, giving the model capability to search autonomously may allow the model to gather more information according to what it already had without needing to perform extra search for every single question.
+
+However, Agentic, compared with Hybrid, has both capability of making decisions on its own and chances to perform extra searches. We were not sure where exactly the performance boost lies in.
+
+## Practical Implications
+
+In enterprise practices, only allowing the LLMs to search once may result in the loss of crucial evidences. Agentic Retrieval allows the models to search for more evidence when the model thinks it needs. Limited budget in tool calls makes restricting operating cost easier. And sentence-level quotation facilitates the process of tracing back the original material of the answers.
+
+This study does not represent the actual usage in enterprise use cases.
+
 # Limitations
+
+
+
 # Conclusion
