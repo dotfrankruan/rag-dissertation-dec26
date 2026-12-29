@@ -10,9 +10,12 @@ format:
       toc: true
       number-sections: true
     pdf:
+      documentclass: article
       papersize: a4
       fontsize: 11pt
-      toc: true
+      geometry:
+        - margin=1in
+      colorlinks: true
       number-sections: true
 jupyter: quarto-python
 execute:
@@ -196,6 +199,8 @@ Two retrieval tools are implemented in this study. The `search` tool allows the 
 The agent is limited to a maximum of three additional tool calls and autonomously determines whether further evidence is required. Once the tool budget is exhausted, the agent must either provide an answer or abstain without further retrieval. The agent is not provided with access to external information sources or reference annotations.
 
 ```{mermaid}
+%%| fig-height: 8
+%%| fig-align: center
 flowchart TD
     A[Input Question] --> B[Hybrid Retrieval]
     B --> C[Top 10 Documents]
@@ -427,6 +432,8 @@ Five experimental groups are established. All groups use the same generative mod
 | G4 | Agentic | 10 | 3 |
 
 ```{mermaid}
+%%| fig-width: 6
+%%| fig-align: center
 flowchart TD
     Q["100 Identical Evaluation Questions"]
 
@@ -728,3 +735,8 @@ The experimental implementation, configuration files, evaluation results, and sc
 - GitHub: https://github.com/dotfrankruan/rag-dissertation-dec26
 
 The availability of precomputed embeddings and recorded evaluation results enables independent reproduction of the retrieval pipeline and statistical analysis without requiring high-performance computing resources.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

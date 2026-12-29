@@ -7,3 +7,4 @@
 .env.postgres
 __pycache__
 /essay.html
+/essay.pdf
