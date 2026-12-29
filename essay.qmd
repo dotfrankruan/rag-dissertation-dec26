@@ -34,9 +34,18 @@ copyright:
     year: 2026
 bibliography: references.bib
 csl: apa.csl
+keywords:
+  - Retrieval-Augmented Generation
+  - Agentic Retrieval
+  - Information Retrieval
+  - Large Language Models
+  - HotpotQA
+  - Document-based Question Answering
 ---
 
 # Abstract
+
+Large language models (LLMs) face challenges in factual accuracy and evidence traceability when performing knowledge-intensive tasks. This study systematically compares five document-based question-answering pipelines, including closed-book generation, lexical retrieval, dense retrieval, hybrid retrieval, and agentic retrieval. A shared corpus of 66,635 document passages was constructed from HotpotQA, and all pipelines were evaluated using the same generative model and 100 randomly sampled questions. Performance was assessed in terms of answer accuracy, evidence retrieval, citation quality, and operational overhead. Agentic retrieval achieved the highest observed Answer F1 of 66.4%, outperforming hybrid retrieval by 8.1 percentage points, with a paired bootstrap 95% confidence interval of [2.6, 14.2] percentage points. Exposed Document Recall also increased by 3.5 percentage points. These findings suggest that autonomous additional retrieval can improve document-based question answering under the evaluated conditions. The study provides precomputed embeddings and a reproducible statistical analysis workflow to facilitate further research.
 
 # Introduction
 
@@ -706,3 +715,16 @@ These findings suggest that, under the evaluated experimental conditions, enabli
 ## Future Work
 
 Agentic retrieval is a promising approach to document-based question answering. However, further validation is required using different models, larger evaluation samples, and real-world enterprise documents. Future work should focus on optimizing retrieval budgets and disentangling the contributions of autonomous decision-making from those of additional retrieval opportunities.
+
+# Data and Code Availability
+
+The processed HotpotQA dataset, including the document corpus, evaluation questions, and precomputed document and query embeddings, is publicly available under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license.
+
+- Zenodo: https://doi.org/10.5281/zenodo.25746620
+- Hugging Face: https://huggingface.co/datasets/frankruan/hotpotqa-qwen3-embedding-8b
+
+The experimental implementation, configuration files, evaluation results, and scripts for data preparation, embedding generation, retrieval, evaluation, statistical analysis, and visualization are publicly available under the MIT License.
+
+- GitHub: https://github.com/dotfrankruan/rag-dissertation-dec26
+
+The availability of precomputed embeddings and recorded evaluation results enables independent reproduction of the retrieval pipeline and statistical analysis without requiring high-performance computing resources.
