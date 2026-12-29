@@ -5,3 +5,4 @@
 .Spotlight-V100
 .fseventsd
 .env.postgres
+__pycache__
