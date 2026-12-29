@@ -6,3 +6,4 @@
 .fseventsd
 .env.postgres
 __pycache__
+/essay.html
