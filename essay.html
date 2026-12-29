@@ -63,6 +63,35 @@ div.csl-indent {
 <link href="essay_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="essay_files/libs/bootstrap/bootstrap-7a1ba01e1618e08d8f307002997fc2d6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -81,6 +110,12 @@ div.csl-indent {
   <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">3.1</span> Dataset</a></li>
   <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation"><span class="header-section-number">3.2</span> Data Preparation</a></li>
   <li><a href="#embedding-generation" id="toc-embedding-generation" class="nav-link" data-scroll-target="#embedding-generation"><span class="header-section-number">3.3</span> Embedding Generation</a></li>
+  <li><a href="#retrieval-strategies" id="toc-retrieval-strategies" class="nav-link" data-scroll-target="#retrieval-strategies"><span class="header-section-number">3.4</span> Retrieval Strategies</a>
+  <ul class="collapse">
+  <li><a href="#lexical-retrieval" id="toc-lexical-retrieval" class="nav-link" data-scroll-target="#lexical-retrieval"><span class="header-section-number">3.4.1</span> Lexical Retrieval</a></li>
+  <li><a href="#dense-retrieval" id="toc-dense-retrieval" class="nav-link" data-scroll-target="#dense-retrieval"><span class="header-section-number">3.4.2</span> Dense Retrieval</a></li>
+  <li><a href="#hybrid-retrieval" id="toc-hybrid-retrieval" class="nav-link" data-scroll-target="#hybrid-retrieval"><span class="header-section-number">3.4.3</span> Hybrid Retrieval</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -222,7 +257,86 @@ div.csl-indent {
 </table>
 <p>Document and query embeddings were computed separately and stored before the retrieval experiments. This approach reduces redundant model inference and ensures that retrieval strategies using precomputed embeddings operate on consistent vector representations.</p>
 <p>The precomputed embeddings, document corpus, and evaluation data are publicly available through Zenodo. <span class="citation" data-cites="ruan_hotpotqa_2026">(<a href="#ref-ruan_hotpotqa_2026" role="doc-biblioref">Ruan, 2026</a>)</span></p>
+</section>
+<section id="retrieval-strategies" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="retrieval-strategies"><span class="header-section-number">3.4</span> Retrieval Strategies</h2>
+<section id="lexical-retrieval" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="lexical-retrieval"><span class="header-section-number">3.4.1</span> Lexical Retrieval</h3>
+<p>This study uses BM25 as the lexical retrieval algorithm <span class="citation" data-cites="robertson_probabilistic_2009">(<a href="#ref-robertson_probabilistic_2009" role="doc-biblioref">Robertson &amp; Zaragoza, 2009</a>)</span>. It provides a term-based retrieval baseline and computes document relevance based on term frequency, inverse document frequency, and document length.</p>
+<p>The relevance score between a query <span class="math inline">\(q\)</span> and a document <span class="math inline">\(d\)</span> is defined as:</p>
+<p><span class="math display">\[
+S_{\mathrm{BM25}}(q,d)=
+\sum_{t\in T(q)}
+\operatorname{IDF}(t)
+\frac{f(t,d)(k_1+1)}
+{f(t,d)+k_1\left(1-b+b\frac{|d|}{\mathrm{avgdl}}\right)}
+\]</span></p>
+<p>where <span class="math inline">\(T(q)\)</span> denotes the set of unique query terms after text preprocessing, <span class="math inline">\(f(t,d)\)</span> denotes the frequency of term <span class="math inline">\(t\)</span> in document <span class="math inline">\(d\)</span>, <span class="math inline">\(|d|\)</span> denotes the document length, and <span class="math inline">\(\mathrm{avgdl}\)</span> denotes the average document length across the corpus. Document lengths are calculated using the term frequencies obtained after text preprocessing.</p>
+<p>The inverse document frequency is calculated as:</p>
+<p><span class="math display">\[
+\operatorname{IDF}(t)=
+\ln\left(1+\frac{N-n_t+0.5}{n_t+0.5}\right)
+\]</span></p>
+<p>where <span class="math inline">\(N\)</span> is the total number of documents in the corpus, and <span class="math inline">\(n_t\)</span> is the number of documents containing term <span class="math inline">\(t\)</span>.</p>
+<p>The algorithm was implemented in SQL using PostgreSQL’s English full-text search preprocessing, with the parameters <span class="math inline">\(k_1=1.2\)</span> and <span class="math inline">\(b=0.75\)</span>.</p>
+</section>
+<section id="dense-retrieval" class="level3" data-number="3.4.2">
+<h3 data-number="3.4.2" class="anchored" data-anchor-id="dense-retrieval"><span class="header-section-number">3.4.2</span> Dense Retrieval</h3>
+<p>This study utilizes the first 1024 dimensions of the precomputed embeddings, followed by L2 renormalization. Cosine similarity is used to assess semantic relevance between queries and documents.</p>
+<p>The similarity score is defined as:</p>
+<p><span class="math display">\[
+S_{\mathrm{dense}}(q,d)=
+\frac{\mathbf{q}^{\top}\mathbf{d}}
+{\|\mathbf{q}\|_2\|\mathbf{d}\|_2}
+\]</span></p>
+<p>where <span class="math inline">\(\mathbf{q}\)</span> and <span class="math inline">\(\mathbf{d}\)</span> denote the query and document vectors, respectively.</p>
+<p>Since both vectors are L2-normalized, their cosine similarity is mathematically equivalent to their inner product:</p>
+<p><span class="math display">\[
+S_{\mathrm{dense}}(q,d)=\mathbf{q}^{\top}\mathbf{d}
+\]</span></p>
+<p>Exact vector searches are performed over the entire document corpus using pgvector’s cosine distance operator, and the retrieved documents are ranked in descending order of cosine similarity.</p>
+</section>
+<section id="hybrid-retrieval" class="level3" data-number="3.4.3">
+<h3 data-number="3.4.3" class="anchored" data-anchor-id="hybrid-retrieval"><span class="header-section-number">3.4.3</span> Hybrid Retrieval</h3>
+<p>This study uses Reciprocal Rank Fusion (RRF) to combine lexical and dense retrieval <span class="citation" data-cites="cormack_reciprocal_2009">(<a href="#ref-cormack_reciprocal_2009" role="doc-biblioref">Cormack et al., 2009</a>)</span>. Directly combining BM25 scores and cosine similarity scores may be inappropriate because they operate on different scales and exhibit different distributions. RRF addresses this issue by combining document rankings rather than their original relevance scores.</p>
+<p>The fused relevance score is calculated as:</p>
+<p><span class="math display">\[
+S_{\mathrm{RRF}}(d)=
+\sum_{r\in R(d)}
+\frac{1}{k+\operatorname{rank}_r(d)}
+\]</span></p>
+<p>where <span class="math inline">\(R(d)\)</span> denotes the set of retrieval rankings containing document <span class="math inline">\(d\)</span>, <span class="math inline">\(\operatorname{rank}_r(d)\)</span> denotes its one-based rank in ranking <span class="math inline">\(r\)</span>, and <span class="math inline">\(k\)</span> is a smoothing constant.</p>
+<p>A document that does not appear in a candidate ranking receives no contribution from that ranking. Documents are subsequently ranked in descending order of their fused scores.</p>
+<p>The following configuration is used for hybrid retrieval.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lexical candidate size</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="even">
+<td>Dense candidate size</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td>RRF constant</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td>Final retrieval size</td>
+<td style="text-align: right;">10</td>
+</tr>
+</tbody>
+</table>
+<p>All three retrieval strategies return up to ten documents per query to maintain a consistent retrieval budget.</p>
 
+</section>
 </section>
 </section>
 
@@ -230,8 +344,14 @@ div.csl-indent {
 <div id="ref-alansari_large_2026" class="csl-entry" role="listitem">
 Alansari, A., &amp; Luqman, H. (2026). <em>Large <span>Language</span> <span>Models</span> <span>Hallucination</span>: <span>A</span> <span>Comprehensive</span> <span>Survey</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2510.06265">https://doi.org/10.48550/arXiv.2510.06265</a>
 </div>
+<div id="ref-cormack_reciprocal_2009" class="csl-entry" role="listitem">
+Cormack, G. V., Clarke, C. L. A., &amp; Buettcher, S. (2009). Reciprocal rank fusion outperforms condorcet and individual rank learning methods. <em>Proceedings of the 32nd International <span>ACM</span> <span>SIGIR</span> Conference on <span>Research</span> and Development in Information Retrieval</em>, 758–759. <a href="https://doi.org/10.1145/1571941.1572114">https://doi.org/10.1145/1571941.1572114</a>
+</div>
 <div id="ref-lewis_retrieval-augmented_2021" class="csl-entry" role="listitem">
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2021). <em>Retrieval-<span>Augmented</span> <span>Generation</span> for <span>Knowledge</span>-<span>Intensive</span> <span>NLP</span> <span>Tasks</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2005.11401">https://doi.org/10.48550/arXiv.2005.11401</a>
+</div>
+<div id="ref-robertson_probabilistic_2009" class="csl-entry" role="listitem">
+Robertson, S., &amp; Zaragoza, H. (2009). The <span>Probabilistic</span> <span>Relevance</span> <span>Framework</span>: <span>BM25</span> and <span>Beyond</span>. <em>Foundations and Trends® in Information Retrieval</em>, <em>4</em>(1-2), 1–174. <a href="https://doi.org/10.1561/1500000019">https://doi.org/10.1561/1500000019</a>
 </div>
 <div id="ref-ruan_hotpotqa_2026" class="csl-entry" role="listitem">
 Ruan, F. (2026). <em><span>HotpotQA</span> <span>Corpus</span> and <span>Query</span> <span>Embeddings</span> <span>Generated</span> with <span>Qwen3</span>-<span>Embedding</span>-<span>8B</span></em>. Zenodo. <a href="https://doi.org/10.5281/ZENODO.25746620">https://doi.org/10.5281/ZENODO.25746620</a>

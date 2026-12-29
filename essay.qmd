@@ -99,3 +99,81 @@ The embeddings were generated using the following configuration.
 Document and query embeddings were computed separately and stored before the retrieval experiments. This approach reduces redundant model inference and ensures that retrieval strategies using precomputed embeddings operate on consistent vector representations.
 
 The precomputed embeddings, document corpus, and evaluation data are publicly available through Zenodo. [@ruan_hotpotqa_2026]
+
+## Retrieval Strategies
+
+### Lexical Retrieval
+
+This study uses BM25 as the lexical retrieval algorithm [@robertson_probabilistic_2009]. It provides a term-based retrieval baseline and computes document relevance based on term frequency, inverse document frequency, and document length.
+
+The relevance score between a query $q$ and a document $d$ is defined as:
+
+$$
+S_{\mathrm{BM25}}(q,d)=
+\sum_{t\in T(q)}
+\operatorname{IDF}(t)
+\frac{f(t,d)(k_1+1)}
+{f(t,d)+k_1\left(1-b+b\frac{|d|}{\mathrm{avgdl}}\right)}
+$$
+
+where $T(q)$ denotes the set of unique query terms after text preprocessing, $f(t,d)$ denotes the frequency of term $t$ in document $d$, $|d|$ denotes the document length, and $\mathrm{avgdl}$ denotes the average document length across the corpus. Document lengths are calculated using the term frequencies obtained after text preprocessing.
+
+The inverse document frequency is calculated as:
+
+$$
+\operatorname{IDF}(t)=
+\ln\left(1+\frac{N-n_t+0.5}{n_t+0.5}\right)
+$$
+
+where $N$ is the total number of documents in the corpus, and $n_t$ is the number of documents containing term $t$.
+
+The algorithm was implemented in SQL using PostgreSQL's English full-text search preprocessing, with the parameters $k_1=1.2$ and $b=0.75$.
+
+### Dense Retrieval
+
+This study utilizes the first 1024 dimensions of the precomputed embeddings, followed by L2 renormalization. Cosine similarity is used to assess semantic relevance between queries and documents.
+
+The similarity score is defined as:
+
+$$
+S_{\mathrm{dense}}(q,d)=
+\frac{\mathbf{q}^{\top}\mathbf{d}}
+{\|\mathbf{q}\|_2\|\mathbf{d}\|_2}
+$$
+
+where $\mathbf{q}$ and $\mathbf{d}$ denote the query and document vectors, respectively.
+
+Since both vectors are L2-normalized, their cosine similarity is mathematically equivalent to their inner product:
+
+$$
+S_{\mathrm{dense}}(q,d)=\mathbf{q}^{\top}\mathbf{d}
+$$
+
+Exact vector searches are performed over the entire document corpus using pgvector's cosine distance operator, and the retrieved documents are ranked in descending order of cosine similarity.
+
+### Hybrid Retrieval
+
+This study uses Reciprocal Rank Fusion (RRF) to combine lexical and dense retrieval [@cormack_reciprocal_2009]. Directly combining BM25 scores and cosine similarity scores may be inappropriate because they operate on different scales and exhibit different distributions. RRF addresses this issue by combining document rankings rather than their original relevance scores.
+
+The fused relevance score is calculated as:
+
+$$
+S_{\mathrm{RRF}}(d)=
+\sum_{r\in R(d)}
+\frac{1}{k+\operatorname{rank}_r(d)}
+$$
+
+where $R(d)$ denotes the set of retrieval rankings containing document $d$, $\operatorname{rank}_r(d)$ denotes its one-based rank in ranking $r$, and $k$ is a smoothing constant.
+
+A document that does not appear in a candidate ranking receives no contribution from that ranking. Documents are subsequently ranked in descending order of their fused scores.
+
+The following configuration is used for hybrid retrieval.
+
+| Parameter | Value |
+| --- | ---: |
+| Lexical candidate size | 100 |
+| Dense candidate size | 100 |
+| RRF constant | 60 |
+| Final retrieval size | 10 |
+
+All three retrieval strategies return up to ten documents per query to maintain a consistent retrieval budget.

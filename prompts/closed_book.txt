@@ -1,0 +1,7 @@
+Answer the question using your existing knowledge.
+
+Provide a concise and factual answer.
+If you are unable to answer reliably, abstain.
+
+No external documents or retrieval tools are provided.
+Return an empty list of citations.
