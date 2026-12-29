@@ -1,0 +1,26 @@
+$if(title)$
+\title{$title$$if(thanks)$\thanks{$thanks$}$endif$}
+$endif$
+
+\author{
+$for(by-author)$
+  $by-author.name.literal$
+  $for(by-author.affiliations)$
+    \\[0.25em]
+    {\small $by-author.affiliations.name$$if(by-author.affiliations.city)$, $by-author.affiliations.city$$endif$}
+  $endfor$
+  $if(by-author.orcid)$
+    \\[0.15em]
+    {\small \href{https://orcid.org/$by-author.orcid$}{ORCID: $by-author.orcid$}$if(by-author.email)$\quad\textbar\quad\href{mailto:$by-author.email$}{$by-author.email$}$endif$}
+  $else$
+    $if(by-author.email)$
+      \\[0.15em]
+      {\small \href{mailto:$by-author.email$}{$by-author.email$}}
+    $endif$
+  $endif$
+$sep$
+\and
+$endfor$
+}
+
+\date{$date$}
