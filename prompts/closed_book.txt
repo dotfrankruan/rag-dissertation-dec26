@@ -5,3 +5,10 @@ If you are unable to answer reliably, abstain.
 
 No external documents or retrieval tools are provided.
 Return an empty list of citations.
+
+Return only the shortest answer that directly
+addresses the question in the answer field.
+
+For yes/no questions, return exactly "yes" or "no".
+Do not include explanations in the answer field.
+Provide supporting citations separately.
