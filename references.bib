@@ -78,3 +78,42 @@
 	annote = {Comment: EMNLP 2018 long paper. The first three authors contribute equally. Data, code, and blog posts available at https://hotpotqa.github.io/},
 	file = {Preprint PDF:/Users/frankruan/Zotero/storage/9J5IR3DX/Yang et al. - 2018 - HotpotQA A Dataset for Diverse, Explainable Multi-hop Question Answering.pdf:application/pdf},
 }
+
+
+@misc{zhang_qwen3_2025,
+	title = {Qwen3 {Embedding}: {Advancing} {Text} {Embedding} and {Reranking} {Through} {Foundation} {Models}},
+	shorttitle = {Qwen3 {Embedding}},
+	url = {http://arxiv.org/abs/2506.05176},
+	doi = {10.48550/arXiv.2506.05176},
+	abstract = {In this work, we introduce the Qwen3 Embedding series, a significant advancement over its predecessor, the GTE-Qwen series, in text embedding and reranking capabilities, built upon the Qwen3 foundation models. Leveraging the Qwen3 LLMs' robust capabilities in multilingual text understanding and generation, our innovative multi-stage training pipeline combines large-scale unsupervised pre-training with supervised fine-tuning on high-quality datasets. Effective model merging strategies further ensure the robustness and adaptability of the Qwen3 Embedding series. During the training process, the Qwen3 LLMs serve not only as backbone models but also play a crucial role in synthesizing high-quality, rich, and diverse training data across multiple domains and languages, thus enhancing the training pipeline. The Qwen3 Embedding series offers a spectrum of model sizes (0.6B, 4B, 8B) for both embedding and reranking tasks, addressing diverse deployment scenarios where users can optimize for either efficiency or effectiveness. Empirical evaluations demonstrate that the Qwen3 Embedding series achieves state-of-the-art results across diverse benchmarks. Notably, it excels on the multilingual evaluation benchmark MTEB for text embedding, as well as in various retrieval tasks, including code retrieval, cross-lingual retrieval and multilingual retrieval. To facilitate reproducibility and promote community-driven research and development, the Qwen3 Embedding models are publicly available under the Apache 2.0 license.},
+	urldate = {2026-12-29},
+	publisher = {arXiv},
+	author = {Zhang, Yanzhao and Li, Mingxin and Long, Dingkun and Zhang, Xin and Lin, Huan and Yang, Baosong and Xie, Pengjun and Yang, An and Liu, Dayiheng and Lin, Junyang and Huang, Fei and Zhou, Jingren},
+	month = jun,
+	year = {2025},
+	note = {arXiv:2506.05176 [cs.CL]},
+	keywords = {Computer Science - Computation and Language},
+	file = {Preprint PDF:/Users/frankruan/Zotero/storage/GFSXZT68/Zhang et al. - 2025 - Qwen3 Embedding Advancing Text Embedding and Reranking Through Foundation Models.pdf:application/pdf},
+}
+
+
+@misc{ruan_hotpotqa_2026,
+	title = {{HotpotQA} {Corpus} and {Query} {Embeddings} {Generated} with {Qwen3}-{Embedding}-{8B}},
+	copyright = {Creative Commons Attribution Share Alike 4.0 International},
+	url = {https://zenodo.org/doi/10.5281/zenodo.25746620},
+	doi = {10.5281/ZENODO.25746620},
+	abstract = {This dataset provides a deduplicated document corpus, evaluation questions, and precomputed embeddings for research on retrieval-augmented generation (RAG). It is derived from the validation split of the distractor configuration of HotpotQA.
+
+The corpus contains 66,635 unique document passages and 7,404 eligible evaluation questions. Document and query embeddings were generated using Qwen3-Embedding-8B on an NVIDIA A800 80GB PCIe GPU on 28 December 2026, with BF16 inference precision and 4096-dimensional, L2-normalized FP32 output vectors.
+
+All data are stored in Apache Parquet format. The dataset is intended to facilitate reproducible comparisons of lexical, dense, hybrid, and agentic retrieval strategies.
+
+The dataset is derived from HotpotQA and is distributed under CC BY-SA 4.0.},
+	language = {en},
+	urldate = {2026-12-29},
+	publisher = {Zenodo},
+	author = {Ruan, Frank},
+	month = dec,
+	year = {2026},
+	keywords = {HotpotQA, Information Retrieval, Retrieval-Augmented Generation, Text Embeddings},
+}

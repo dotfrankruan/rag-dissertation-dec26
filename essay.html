@@ -80,6 +80,7 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#dataset" id="toc-dataset" class="nav-link" data-scroll-target="#dataset"><span class="header-section-number">3.1</span> Dataset</a></li>
   <li><a href="#data-preparation" id="toc-data-preparation" class="nav-link" data-scroll-target="#data-preparation"><span class="header-section-number">3.2</span> Data Preparation</a></li>
+  <li><a href="#embedding-generation" id="toc-embedding-generation" class="nav-link" data-scroll-target="#embedding-generation"><span class="header-section-number">3.3</span> Embedding Generation</a></li>
   </ul></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>Typst</a></li><li><a href="essay.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -172,6 +173,55 @@ div.csl-indent {
 </tbody>
 </table>
 <p>The data preparation procedure is implemented in <code>scripts/prepare_dataset.py</code>.</p>
+</section>
+<section id="embedding-generation" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="embedding-generation"><span class="header-section-number">3.3</span> Embedding Generation</h2>
+<p>This study uses <em>Qwen3-Embedding-8B</em> as the embedding model <span class="citation" data-cites="zhang_qwen3_2025">(<a href="#ref-zhang_qwen3_2025" role="doc-biblioref">Zhang et al., 2025</a>)</span>. Its open weights facilitate the reproducibility of this study. Documents and queries can be mapped into the same vector space, enabling semantic similarity-based retrieval. The model also supports different output dimensions, facilitating further dimensionality sensitivity analysis. It should be noted that this study does not assume the superiority of this model over other embedding models.</p>
+<p>The embeddings were generated using the following configuration.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th style="text-align: right;">Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Model</td>
+<td style="text-align: right;">Qwen3-Embedding-8B</td>
+</tr>
+<tr class="even">
+<td>Inference precision</td>
+<td style="text-align: right;">BF16</td>
+</tr>
+<tr class="odd">
+<td>Original dimensions</td>
+<td style="text-align: right;">4096</td>
+</tr>
+<tr class="even">
+<td>Storage precision</td>
+<td style="text-align: right;">FP32</td>
+</tr>
+<tr class="odd">
+<td>Normalization</td>
+<td style="text-align: right;">L2</td>
+</tr>
+<tr class="even">
+<td>Document input</td>
+<td style="text-align: right;">Title + document text</td>
+</tr>
+<tr class="odd">
+<td>Query input</td>
+<td style="text-align: right;">Question with retrieval instruction</td>
+</tr>
+<tr class="even">
+<td>Storage format</td>
+<td style="text-align: right;">Apache Parquet</td>
+</tr>
+</tbody>
+</table>
+<p>Document and query embeddings were computed separately and stored before the retrieval experiments. This approach reduces redundant model inference and ensures that retrieval strategies using precomputed embeddings operate on consistent vector representations.</p>
+<p>The precomputed embeddings, document corpus, and evaluation data are publicly available through Zenodo. <span class="citation" data-cites="ruan_hotpotqa_2026">(<a href="#ref-ruan_hotpotqa_2026" role="doc-biblioref">Ruan, 2026</a>)</span></p>
 
 </section>
 </section>
@@ -183,8 +233,14 @@ Alansari, A., &amp; Luqman, H. (2026). <em>Large <span>Language</span> <span>Mod
 <div id="ref-lewis_retrieval-augmented_2021" class="csl-entry" role="listitem">
 Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W., Rocktäschel, T., Riedel, S., &amp; Kiela, D. (2021). <em>Retrieval-<span>Augmented</span> <span>Generation</span> for <span>Knowledge</span>-<span>Intensive</span> <span>NLP</span> <span>Tasks</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2005.11401">https://doi.org/10.48550/arXiv.2005.11401</a>
 </div>
+<div id="ref-ruan_hotpotqa_2026" class="csl-entry" role="listitem">
+Ruan, F. (2026). <em><span>HotpotQA</span> <span>Corpus</span> and <span>Query</span> <span>Embeddings</span> <span>Generated</span> with <span>Qwen3</span>-<span>Embedding</span>-<span>8B</span></em>. Zenodo. <a href="https://doi.org/10.5281/ZENODO.25746620">https://doi.org/10.5281/ZENODO.25746620</a>
+</div>
 <div id="ref-yang_hotpotqa_2018" class="csl-entry" role="listitem">
 Yang, Z., Qi, P., Zhang, S., Bengio, Y., Cohen, W. W., Salakhutdinov, R., &amp; Manning, C. D. (2018). <em><span>HotpotQA</span>: <span>A</span> <span>Dataset</span> for <span>Diverse</span>, <span>Explainable</span> <span>Multi</span>-hop <span>Question</span> <span>Answering</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.1809.09600">https://doi.org/10.48550/arXiv.1809.09600</a>
+</div>
+<div id="ref-zhang_qwen3_2025" class="csl-entry" role="listitem">
+Zhang, Y., Li, M., Long, D., Zhang, X., Lin, H., Yang, B., Xie, P., Yang, A., Liu, D., Lin, J., Huang, F., &amp; Zhou, J. (2025). <em>Qwen3 <span>Embedding</span>: <span>Advancing</span> <span>Text</span> <span>Embedding</span> and <span>Reranking</span> <span>Through</span> <span>Foundation</span> <span>Models</span></em>. arXiv. <a href="https://doi.org/10.48550/arXiv.2506.05176">https://doi.org/10.48550/arXiv.2506.05176</a>
 </div>
 </div></section></div></main>
 <!-- /main column -->

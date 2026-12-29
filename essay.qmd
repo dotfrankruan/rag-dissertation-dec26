@@ -78,3 +78,24 @@ The resulting corpus contains 66,635 unique passages, with 7,404 out of 7,405 qu
 | Eligible evaluation questions | 7,404 |
 
 The data preparation procedure is implemented in `scripts/prepare_dataset.py`.
+
+## Embedding Generation
+
+This study uses *Qwen3-Embedding-8B* as the embedding model [@zhang_qwen3_2025]. Its open weights facilitate the reproducibility of this study. Documents and queries can be mapped into the same vector space, enabling semantic similarity-based retrieval. The model also supports different output dimensions, facilitating further dimensionality sensitivity analysis. It should be noted that this study does not assume the superiority of this model over other embedding models.
+
+The embeddings were generated using the following configuration.
+
+| Parameter | Configuration |
+| --- | ---: |
+| Model | Qwen3-Embedding-8B |
+| Inference precision | BF16 |
+| Original dimensions | 4096 |
+| Storage precision | FP32 |
+| Normalization | L2 |
+| Document input | Title + document text |
+| Query input | Question with retrieval instruction |
+| Storage format | Apache Parquet |
+
+Document and query embeddings were computed separately and stored before the retrieval experiments. This approach reduces redundant model inference and ensures that retrieval strategies using precomputed embeddings operate on consistent vector representations.
+
+The precomputed embeddings, document corpus, and evaluation data are publicly available through Zenodo. [@ruan_hotpotqa_2026]
